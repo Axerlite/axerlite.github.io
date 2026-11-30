@@ -20,3 +20,9 @@ pre: " <b> 1.10. </b> "
 | 4 | - Tinh chỉnh cấu hình bộ nhớ (Memory), thời gian chờ (Timeout) cho hàm Lambda và thiết lập **CloudWatch Alarms** cảnh báo nếu hàm thực thi gặp lỗi (`Errors > 0`) | 18/11/2026 | 18/11/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/monitoring-functions.html> |
 | 5 | - Vận hành thử nghiệm hệ thống liên tục trong 48 giờ với các EC2 mẫu, theo dõi nhật ký **CloudTrail**, bảng **DynamoDB** và email cảnh báo từ **SNS** | 19/11/2026 | 20/11/2026 | AWS Management Console |
 | 6 | - Tổng hợp số liệu đo lường (thời gian chạy trung bình của Lambda, độ chính xác phát hiện, chi phí phát sinh thực tế trên AWS Cost Explorer) để đưa vào báo cáo | 20/11/2026 | 20/11/2026 | AWS Cost Explorer |
+
+### Kết quả đạt được tuần 10:
+
+* Hoàn tất quá trình kiểm thử tích hợp end-to-end với 100% kịch bản vượt qua tiêu chuẩn vận hành ổn định, không xảy ra lỗi dừng nhầm tài nguyên quan trọng.
+* Xử lý triệt để các trường hợp ngoại lệ liên quan đến vòng đời trạng thái EC2 và đồng bộ dữ liệu phiên trên **Amazon DynamoDB**.
+* Thiết lập thành công hệ thống giám sát sức khỏe (Health Monitoring) qua **Amazon CloudWatch**, đảm bảo hàm Lambda luôn hoạt động dưới ngưỡng Free Tier với thời gian thực thi trung bình dưới 1 giây mỗi lần quét.

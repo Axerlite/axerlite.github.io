@@ -16,7 +16,7 @@ pre: " <b> 1.9. </b> "
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
 | 2 | - Tìm hiểu cơ chế hoạt động của **Amazon SNS** (Topic, Subscription, Message Attributes, Delivery Retry Policies) | 09/11/2026 | 09/11/2026 | <https://docs.aws.amazon.com/sns/> |
-| 3 | - **Thực hành:** Khởi tạo SNS Topic (`CostGuardAlertsTopic`) và đăng ký địa chỉ email nhận thông báo (Email Subscription) <br> - Cập nhật IAM Execution Role của Lambda để bổ sung quyền `sns:Publish` trên Topic vừa tạo | 10/11/2026 | 10/11/2026 | AWS Management Console |
+| 3 | - **Thực hành:** Khởi tạo SNS Topic (`CostGuardAlertsTopic`) và đăng ký địa chỉ email nhận thông báo <br> - Cập nhật IAM Execution Role của Lambda để bổ sung quyền `sns:Publish` trên Topic vừa tạo | 10/11/2026 | 10/11/2026 | AWS Management Console |
 | 4 | - **Lập trình:** Xây dựng module `notifier.py` trong Lambda sử dụng `sns_client.publish()` <br> - Thiết kế nội dung email trực quan gồm: `InstanceId`, `InstanceType`, `Region`, thời gian chạy nhàn rỗi và ước tính chi phí tiết kiệm | 11/11/2026 | 12/11/2026 | <https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/sns.html> |
 | 5 | - Bổ sung cơ chế cảnh báo sớm (Pre-shutdown Warning) khi instance đạt 80% ngưỡng thời gian cho phép, giúp người dùng kịp thời gia hạn hoặc gắn thẻ miễn trừ nếu vẫn đang sử dụng | 12/11/2026 | 12/11/2026 | Tài liệu kỹ thuật nhóm |
 | 6 | - Kiểm thử toàn bộ luồng gửi thông báo trên môi trường thực tế, kiểm tra định dạng email nhận được và đảm bảo không gửi trùng lặp thông báo trong cùng một phiên | 13/11/2026 | 13/11/2026 | Nhật ký kiểm thử nhóm |
