@@ -1,6 +1,6 @@
 ---
 title: "Layer 2 – Cost Meter"
-date: 2026-11-18
+date: 2026-11-30
 weight: 5
 chapter: false
 pre: " <b> 5.5. </b> "

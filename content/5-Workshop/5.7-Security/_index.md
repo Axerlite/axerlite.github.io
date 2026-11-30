@@ -1,6 +1,6 @@
 ---
 title: "Security and Cost Review"
-date: 2026-11-18
+date: 2026-11-30
 weight: 7
 chapter: false
 pre: " <b> 5.7. </b> "

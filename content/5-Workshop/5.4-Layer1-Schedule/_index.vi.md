@@ -1,6 +1,6 @@
 ---
 title: "Lớp 1 – Schedule Guard"
-date: 2026-11-18
+date: 2026-11-30
 weight: 4
 chapter: false
 pre: " <b> 5.4. </b> "

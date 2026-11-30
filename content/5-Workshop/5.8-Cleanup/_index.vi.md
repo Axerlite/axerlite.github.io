@@ -1,6 +1,6 @@
 ---
 title: "Dọn dẹp tài nguyên"
-date: 2026-11-18
+date: 2026-11-30
 weight: 8
 chapter: false
 pre: " <b> 5.8. </b> "

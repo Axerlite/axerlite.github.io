@@ -1,6 +1,6 @@
 ---
 title: "Deploy the Foundation"
-date: 2026-11-18
+date: 2026-11-30
 weight: 3
 chapter: false
 pre: " <b> 5.3. </b> "
