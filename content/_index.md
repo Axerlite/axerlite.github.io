@@ -8,7 +8,7 @@ chapter: false
     
 # Internship Report
 ### Student Information:
-&emsp; **Full Name:** Pham Duc ANh
+&emsp; **Full Name:** Pham Duc Anh
 
 &emsp; **Phone Number:** 0778745328 
 
@@ -26,7 +26,7 @@ chapter: false
 
 &emsp; **Internship Duration:** From 14/09/2026 to 14/12/2026
 
-![Your profile picture](/images/avatar.png)
+![Your profile picture](/images/avatar.jpg)
 
 ### Report Content
 
