@@ -1,16 +1,16 @@
 ---
-title: "AWS Cloud and AI Day"
-date: 2026-09-29
-weight: 2
+title: "First Cloud AI Journey – Energetic Meet Up"
+date: 2026-11-30
+weight: 3
 chapter: false
-pre: " <b> 4.2. </b> "
+pre: " <b> 4.3. </b> "
 ---
 
 ### Summary Report
 
 | | |
 |---|---|
-| **Date & Time** | 08:30 – 17:00, September 29, 2026 |
+| **Date & Time** | 09:00 – 12:00, October 24, 2026 |
 | **Organizer** | Amazon Web Services Viet Nam Company Limited |
 | **Location** | 26th Floor, Bitexco Tower, No. 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City |
 | **Role** | Attendee |
@@ -19,122 +19,139 @@ pre: " <b> 4.2. </b> "
 
 ### 1. Purpose of the Event
 
-AWS Cloud and AI Day presented the latest views on Cloud Computing and AI trends, and the technology solutions already used in Vietnam and around the world.
+The First Cloud AI Journey Meet Up looked at the potential of Voice AI and real-time conversational models, and at how systems that talk with people by voice are built.
 
-Through keynotes, talkshows and deep dives by industry experts, the program covered the role of digital infrastructure, cloud computing, Generative AI and Agentic AI in the digital transformation of businesses.
+The Meet Up ran for three hours with five sessions: a Voice AI contact center, resource sharing with AWS Resource Access Manager, security testing with AWS Security Agent, Amazon Bedrock AgentCore, and Kiro Crew.
 
-It also went into topics such as information security, automated testing, AI governance in enterprises and how software is developed in the AI era.
+The program went through Voice AI architectures, the latency problem in voice conversation, and how content is moderated (Guardrails) before an AI replies. The first session ended with a demo of an AI recruiting assistant that phone-screens candidates automatically. The later sessions moved on to multi-account management, infrastructure security assessment and running AI agents in production.
 
 ---
 
 ### 2. Speakers
 
-- **Dr. Werner Vogels** – CTO, Amazon.com
-- **Dr. Jens Lottner** – CEO, Techcombank
-- **Mai Le** – Director of Product Management, Katalon
-- **Võ Xuân Minh Tuấn** – Senior Solution Architect, AWS
-- **Representatives from Vietnam's Ministry of Science and Technology** – Direction for digital infrastructure, data and AI in Vietnam
-- **AWS and technology partner representatives** – Cloud, AI, security and real-world solutions
+- **Kiet Tran** – Revve AI – Session 1: Voice AI / Contact Center architecture, Guardrails and the AI recruiting assistant demo
+- **Long Huynh** – Styl Solution – Session 2: AWS Resource Access Manager
+- **Thinh Nguyen** – Styl Solution – Session 3: AWS Pentest with AWS Continuum / Security Agent
+- **Xuan An** – Leader of AWS Student Builder Group HCMUTE – Session 4: Amazon Bedrock AgentCore
+- **Khoa Kieu** (Tech Lead, ACB) and **Nghi Danh** (AWS Community Builder) – Session 5: Kiro Crew
 
 ---
 
 ### 3. Key Highlights
 
-**Vietnam's Digital Infrastructure and AI Direction**
+#### Session 1: Hear, Think, Speak – Building a Vietnamese voice-AI contact center on AWS
 
-- **Digital infrastructure today:** Vietnam has 42 commercial data centers with about 372 MW of total design capacity. 4G covers 99.8% of the population and 5G about 91.9%.
-- **Four strategic pillars:** Digital infrastructure, data and AI, technology workforce development, and a complete technology ecosystem.
-- **Cooperation with AWS:** AWS completed the regulatory steps to provide cloud services in Vietnam in February 2025 and launched AWS Local Zones.
+**Latency in Voice Conversation**
 
-**Cloud and AI in Vietnamese Enterprises**
+- When two people talk, the ideal response time is around **200 ms**.
+- A Voice AI system must answer fast enough that the listener does not feel an uncomfortable delay.
+- The architecture presented brings latency down to about **1.8 seconds** so the conversation stays smooth.
 
-- **AMI Group:** A PoC called AMI Keiji on Amazon Bedrock and EC2 to trace the molecular origin of chronic diseases.
-- **Vinasoy:** Generative AI on Amazon SageMaker and Bedrock. Monitoring of retail displays rose above 70%, stockouts fell by 20%, and scoring time went from more than 20 days to under 2 days.
-- **Agris:** A central data platform on Amazon Redshift and AWS Glue, which cut audit and reconciliation time by 50%.
-- **Banking:** BIDV, VPBank and ACBS use Cloud and AI to automate business processes and build investment assistants.
+**Three Voice AI Architecture Models**
 
-**Agentic AI Strategy at Techcombank (Dr. Jens Lottner)**
+- **Cascade (STT → LLM → TTS):** speech becomes text, the LLM processes it and answers, then the text becomes speech again.
+  - Pros: flexible, each module can be replaced on its own.
+  - Cons: latency adds up across the steps and can pass 500 ms – 1 s.
+- **Earlier-generation Speech-to-Speech:** turns input audio straight into output audio.
+  - Pros: very fast.
+  - Cons: fits simple tasks only, and deep semantic logic is hard to control.
+- **New-generation Full Speech-to-Speech:** combines the understanding of an LLM with multimodal audio models, which lowers latency and keeps natural emotion and intonation.
 
-- AI is there to amplify people, not to replace them.
-- **People:** The target is that 90% of staff can use Agentic tools.
-- **AI Coach:** An AI assistant that helps employees choose the right model, control cost and write better prompts.
-- **Governance:** Clear ROI, safety guardrails and monitoring are needed.
+**Integrating with the Contact Center**
 
-**Invisible Engineering – Dr. Werner Vogels**
+- It is hard to connect AI models to the call-center infrastructure that already exists (SIP trunking, WebRTC, telephony).
 
-- **Dynamo and NoSQL:** From the scaling problems of traditional databases, AWS built Dynamo, which laid the base for distributed databases.
-- **AWS Nitro:** Moves network, storage and security tasks to dedicated hardware, which improves security.
-- **Serverless and Lambda:** Improved with Firecracker MicroVM and SnapStart to shorten start-up time.
-- **Distributed Time:** Atomic clocks and a private network improve accuracy in distributed systems.
+**Guardrails in Voice AI**
 
-**Closing the Testing Gap in the GenAI Era (Mai Le – Katalon)**
+- The output of the LLM must be moderated **before** it is turned into speech.
+- The goal is to stop hallucination, sensitive content, content against company policy and harmful information.
+- Build several safety layers on AWS so that the assistant stays on the business script.
 
-- **Validation Gap:** AI writes code faster, but testing cannot keep up.
-- **Fragmented Context:** Requirements, documents and test results are spread across many systems.
-- **Agentic Workflows:** AI Agents are used across the whole software development lifecycle.
-- **AI-led, Human-governed:** AI does the work, and humans set the limits and own the final result.
+**Demo of the AI Recruiting Assistant "Mai"**
 
-**AI Security Agent and Automated Security Testing**
+- Scenario: the assistant "Mai", for the company "Mê Xanh", phone-screens candidates for an **AWS Cloud Engineer** position.
+- Flow: automatic dialing → recognize the candidate's speech → the LLM evaluates answers against the hiring criteria → generate the next question in real time → store results in CRM/Database.
+- In the demo, the AI asked about AWS experience (EC2, S3, IAM, Lambda) and availability, then ended the call politely.
+- After the call there is a transcript log, a preliminary skill score and a report for the HR team.
 
-- **Security gap:** Software ships fast, but security testing is slower.
-- **AI Security Agent:** Helps review design documents, analyze threats, scan code and test security.
-- **Parallel runs:** Testing takes less time than doing it by hand.
+**Technical Discussion**
 
-**AI-driven Development Lifecycle and the Future of Software**
+- Choosing SDKs and tools for real-time audio streams.
+- Comparing operating cost across LLMs and speech conversion services.
+- Managing conversation state in long, complex calls.
+- Connecting AI agents to enterprise backends through Function Calling / Tool Use.
 
-- **AI Assistant → AI Agents → Autonomous Agents:** From suggesting code to completing a whole task.
-- **AI-DLC:** Three phases, Inception, Construction and Operation, joined into one workflow.
-- **Spec-Driven Development:** A detailed spec helps AI understand the requirements correctly.
-- **Kiro and Agent Client Protocol:** A development environment built for agents, which connects and coordinates AI tools.
+#### Session 2: AWS Resource Access Manager
 
-**AI Governance with Amazon Q (Võ Xuân Minh Tuấn – AWS)**
+- Share resources safely between accounts in the same AWS Organization, without making copies in each account.
+- This saves cost and brings network management into one place.
+- Combine IAM policies with SCPs so that no account or user goes beyond the permission ceiling that was set.
 
-- **Shadow AI:** Employees using outside AI tools create security risk and scatter data.
-- **Amazon Q Business:** Connects to internal data so employees can find information.
-- **Amazon QuickSight:** Generative BI that answers questions asked in natural language.
-- **Amazon Bedrock Agent Core Runtime:** An isolated runtime to control the tasks of AI Agents.
+#### Session 3: AWS Pentest with AWS Continuum / Security Agent
+
+- Assess infrastructure security early, inside the development process.
+- Review Terraform code and attach the review to Pull Requests on GitLab/GitHub to catch errors before merging.
+- The Security Agent plays a real user and runs automated pentests on SIT/UAT environments before the real deployment.
+
+#### Session 4: Amazon Bedrock AgentCore
+
+- Two platforms for taking agents to production: **Agent Runtime** and the **Memory** system.
+- Agent Runtime runs on MicroVMs on EC2 Spot, which keeps cost low.
+- Memory has two tiers: Short-term (synchronous) and Long-term (asynchronous), so the agent understands the user's context in depth.
+
+#### Session 5: Kiro Crew
+
+The problem was running an AI agent 24/7 to help with code review and system checks. The technical Q&A at the end had three notable topics:
+
+- **Artifacts:** Kiro Crew collects real job-posting data and builds statistical charts right inside the chat window.
+- **Context window management:** an Auto Compact mechanism runs when the context reaches 70–90%, and a Break down context feature shows the token use of each component.
+- **Memory and Guardrails:** clean up old memory so cost does not grow, and add a security layer so the AI does not delete infrastructure or leak server secrets and credentials on its own.
 
 ---
 
 ### 4. What I Learned
 
-The Dynamo, Nitro, Lambda and Firecracker stories showed me that performance, security and scalability come from architecture design. The cloud lowers the burden of managing infrastructure and is the base for building systems that scale. Agentic AI was the other big idea: agents can work together on a complex process instead of answering one command at a time.
+Session 1 gave me a way to approach a Voice AI problem: start from latency and the listener's experience, then choose the technology. The three architectures trade speed, flexibility and controllability differently, and in the cascade model latency adds up at each STT, LLM and TTS step. Guardrails belong in the design from the start.
 
-From the Katalon and AWS Security Agent sessions I took that testing and security have to run through the whole development process, not only the last step, because AI writes code faster than people can check it. Spec-Driven Development follows the same logic: write the requirements and a clear spec before working with AI.
+On governance, I learned that AWS RAM lets accounts use the same resource instead of copying it, and that an SCP sets a permission ceiling for the whole organization above IAM policies. The Terraform and Pull Request review in session 3 showed that infrastructure errors can be caught before deployment instead of after.
 
-The governance session listed what needs control when staff use AI: data, cost, access rights and the results the AI produces. The value of AI lies in the result it delivers, and the person using it still has to evaluate, verify and take responsibility for that result.
+AgentCore separates running the agent (Runtime) from remembering context (short-term and long-term Memory). Context windows and old memory both raise token use, so Auto Compact and regular cleanup are needed. Besides content moderation, an agent also needs a block that stops it from deleting infrastructure or leaking credentials.
+
+I also saw function calling / tool use connect an AI agent to real systems. In the demo, the recruiting assistant ran candidate screening from start to finish, and the results were stored and reported so that people make the final decision. Bringing Voice AI into a call center means taking telephony, conversation state and cost into account.
 
 ---
 
 ### 5. Application to Work
 
-- I will use AI agents to analyze requirements, set up the project structure, write code and create test cases, starting from a clear written spec.
-- I will write unit tests, check edge cases and verify the results that AI produces.
-- I will manage credentials and access rights and protect data.
-- I will learn more about Amazon Bedrock, AWS Lambda, Amazon S3 and the tools for building AI agents.
+- I will think about Guardrails from the start when I design AI applications.
+- When I learn more AWS services, I will estimate the cost of AI components (models, speech conversion) before deploying.
+- I will learn more about function calling / tool use to see how AI agents connect to backend systems.
+- In Cost Guard I will keep the rule that each Lambda function has one IAM role that can only stop the target instance, in line with the permission ceiling from session 2 and the block that stops agents from deleting infrastructure in session 5.
 
 ---
 
 ### 6. Event Experience
 
-I attended the whole day, from 08:30 to 17:00. The keynote by Dr. Werner Vogels on Invisible Engineering is the part I remember best. The stories about Dynamo, Nitro and serverless show how much continuous engineering sits behind a stable service. Dr. Jens Lottner described Agentic AI at Techcombank from a practical angle: AI amplifies what people can do and does not replace them.
+I attended the Meet Up in person from 9:00 AM to 12:00 PM on October 24, 2026 at the 26th Floor, Bitexco Tower, organized by Amazon Web Services Viet Nam Company Limited. The day had five sessions, opening with Voice AI and Agentic AI in the Contact Center.
 
-The case studies of Vinasoy, Agris and AMI Group showed me cloud and AI used in different fields. Each business started from its own problem and chose the technology after that. The message "Now go build" from Dr. Werner Vogels reminded me not to stop at theory and to start building.
+Mr. Kiet Tran (Revve AI) explained the Voice AI architectures and why latency decides the user experience. His Guardrails part showed me that an AI assistant's output has to be controlled before it speaks to users. The two speakers from Styl Solution covered resource sharing and security testing, and Mr. Xuan An introduced AgentCore. The last session, on Kiro Crew, interested me most, because it dealt with keeping an AI agent running continuously while still controlling cost and permissions.
+
+I watched the recruiting assistant "Mai" phone-screen a candidate and saw the results recorded and scored at a first level. The technical discussion covered real problems in building Voice AI: cost, conversation state and backend integration. The Q&A and the closing mini-game helped me review AWS services, language models and conversational architectures.
 
 ---
 
 ### 7. Key Takeaways
 
-Cloud and AI matter when they solve a specific problem and give a clear result. AI speeds up development, but testing and data protection are still required. People still set the requirements, control the results and own the final product.
+AI agents help in practice only when they are controlled with Guardrails and connected to business systems. Choosing a Voice AI architecture means balancing latency, cost and controllability, starting from the listener's experience. The common idea from SCPs in session 2 to Guardrails and memory management in session 5 is to set a ceiling on permissions and cost before the system runs.
 
 ---
 
 ### 8. Photos
 
-![Check-in at AWS Cloud and AI Day](../../images/4-EventParticipated/4.2-Event2/checkin.jpg)
+![Check-in at the event](../../images/4-EventParticipated/4.2-Event2/checkin.jpg)
 
-![Session: AWS Security Agent – Proactive AppSec](../../images/4-EventParticipated/4.2-Event2/session-security.jpg)
+![Session: Hear, Think, Speak – Building a Vietnamese voice-AI contact center on AWS](../../images/4-EventParticipated/4.2-Event2/session.jpg)
 
-![Session: Adopt Agentic AI Without Losing Control](../../images/4-EventParticipated/4.2-Event2/session-agentic.jpg)
+![Session slide: Why contact centers, why now](../../images/4-EventParticipated/4.2-Event2/session-contact-center.jpg)
 
-![Session: From Sprints to AI-Native Delivery – TCBS](../../images/4-EventParticipated/4.2-Event2/session-tcbs.jpg)
+![Group photo of the participants](../../images/4-EventParticipated/4.2-Event2/group.jpg)
