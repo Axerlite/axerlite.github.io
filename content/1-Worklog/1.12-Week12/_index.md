@@ -1,57 +1,28 @@
 ---
 title: "Week 12 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-11-30
+weight: 12
 chapter: false
 pre: " <b> 1.12. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 12 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Complete all remaining sections of the internship report (**Blogs Posted**, **Events Participated**, **Self-Assessment**, and **Sharing & Feedback**) in bilingual English/Vietnamese.
+* Deploy the finalized Hugo report site to **GitHub Pages** and prepare the final presentation deck for the **CostGuard** capstone defense.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsfcaj.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsfcaj.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsfcaj.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsfcaj.com/> |
+### Tasks carried out this week:
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Mon | - Authored and finalized **Technical Blog** posts sharing insights on AWS Serverless cost optimization and practical lessons using Python `boto3` | 11/30/2026 | 11/30/2026 | Team Engineering Docs |
+| Tue | - Compiled the list of workshops and events (**Events Participated**) attended during the 3-month FCAJ internship <br> - Completed the **Self-Assessment** and **Sharing and Feedback** sections | 12/01/2026 | 12/01/2026 | FCAJ Report Template |
+| Wed | - Audited the entire Hugo site (`axerlite.github.io`) for layout consistency, internal navigation links, screenshots, and seamless English/Vietnamese language switching | 12/02/2026 | 12/02/2026 | GitHub Pages |
+| Thu | - Built the final presentation slides for **CostGuard** and rehearsed the **Live Demo** showcasing automated EC2 shutdown and SNS email notifications | 12/03/2026 | 12/04/2026 | Team Presentation Deck |
+| Fri | - Submitted the finalized internship report URL to the **First Cloud AI Journey (FCAJ)** organizers and completed final preparations for the capstone defense | 12/04/2026 | 12/04/2026 | FCAJ Portal |
 
 ### Week 12 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Completed 100% of the bilingual (English/Vietnamese) internship report on Hugo and successfully published it to **GitHub Pages** via an automated GitHub Actions CI/CD pipeline.
+* Finalized the presentation slide deck and **Live Demo** script for **CostGuard**, ready for review by the FCAJ mentor panel.
+* Consolidated 12 weeks of hands-on experience across AWS Serverless architecture, IAM security, cloud cost optimization, agile teamwork, and technical documentation.
