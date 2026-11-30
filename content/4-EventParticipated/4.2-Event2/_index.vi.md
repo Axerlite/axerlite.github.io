@@ -1,125 +1,140 @@
 ---
-title: "Event 2"
-date: 2024-01-01
-weight: 1
+title: "AWS Cloud and AI Day"
+date: 2026-09-29
+weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+### Tổng Hợp Thu Hoạch
 
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+| | |
+|---|---|
+| **Thời gian** | 08:30 – 17:00, ngày 29/09/2026 |
+| **Đơn vị tổ chức** | Amazon Web Services Viet Nam Company Limited |
+| **Địa điểm** | Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh |
+| **Vai trò** | Người tham dự |
 
-### Mục Đích Của Sự Kiện
+---
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+### 1. Mục Đích Của Sự Kiện
 
-### Danh Sách Diễn Giả
+AWS Cloud and AI Day giới thiệu những góc nhìn mới nhất về xu hướng Cloud Computing và Artificial Intelligence (AI), cùng các giải pháp công nghệ đang được ứng dụng ở Việt Nam và trên thế giới.
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+Qua các phiên keynote, talkshow và chia sẻ chuyên sâu của chuyên gia trong ngành, chương trình nói về vai trò của hạ tầng số, điện toán đám mây, Generative AI và Agentic AI trong chuyển đổi số của doanh nghiệp.
 
-### Nội Dung Nổi Bật
+Sự kiện cũng đi vào những vấn đề như bảo mật thông tin, tự động hóa kiểm thử, quản trị AI trong doanh nghiệp và cách phát triển phần mềm trong kỷ nguyên AI.
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+---
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+### 2. Danh Sách Diễn Giả
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+- **Dr. Werner Vogels** – CTO, Amazon.com
+- **Dr. Jens Lottner** – CEO, Techcombank
+- **Mai Le** – Director of Product Management, Katalon
+- **Võ Xuân Minh Tuấn** – Senior Solution Architect, AWS
+- **Đại diện Bộ Khoa học và Công nghệ Việt Nam** – Định hướng phát triển hạ tầng số, dữ liệu và AI tại Việt Nam
+- **Các đại diện AWS và đối tác công nghệ** – Giải pháp Cloud, AI, bảo mật và ứng dụng thực tế
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
+---
 
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
+### 3. Nội Dung Nổi Bật
 
-#### Domain-Driven Design (DDD)
+**Định Hướng Hạ Tầng Số Và AI Tại Việt Nam**
 
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
+- **Hiện trạng hạ tầng số:** Việt Nam có 42 trung tâm dữ liệu thương mại với tổng công suất thiết kế khoảng 372 MW. Độ phủ 4G đạt 99,8% và 5G đạt khoảng 91,9% dân số.
+- **Bốn trụ cột chiến lược:** Hạ tầng số, dữ liệu và AI, phát triển nhân lực công nghệ, và xây dựng hệ sinh thái công nghệ toàn diện.
+- **Hợp tác cùng AWS:** AWS đã hoàn thành thủ tục cung cấp dịch vụ đám mây tại Việt Nam từ tháng 2/2025 và đưa AWS Local Zones vào vận hành.
 
-#### Event-Driven Architecture
+**Cloud Và AI Trong Doanh Nghiệp Việt Nam**
 
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
+- **AMI Group:** Làm PoC AMI Keiji trên Amazon Bedrock và EC2 để truy vết nguồn gốc phân tử của các bệnh mãn tính.
+- **Vinasoy:** Dùng Generative AI trên Amazon SageMaker và Bedrock. Tỷ lệ giám sát trưng bày tại điểm bán tăng lên hơn 70%, tỷ lệ đứt hàng giảm 20%, thời gian chấm điểm rút từ hơn 20 ngày xuống dưới 2 ngày.
+- **Agris:** Xây nền tảng dữ liệu tập trung trên Amazon Redshift và AWS Glue, giảm 50% thời gian kiểm toán và đối soát.
+- **Ngân hàng:** BIDV, VPBank và ACBS dùng Cloud và AI để tự động hóa quy trình nghiệp vụ và phát triển trợ lý ảo hỗ trợ đầu tư.
 
-#### Compute Evolution
+**Chiến Lược Agentic AI Tại Techcombank (Dr. Jens Lottner)**
 
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
+- AI không sinh ra để thay thế con người mà để khuếch đại năng lực của con người.
+- **Nhân lực:** Mục tiêu là 90% nhân sự biết dùng các công cụ Agentic.
+- **AI Coach:** Trợ lý AI giúp nhân viên chọn mô hình phù hợp, tối ưu chi phí và viết prompt tốt hơn.
+- **Quản trị:** Cần xác định rõ ROI, có hàng rào an toàn và duy trì cơ chế giám sát.
 
-#### Amazon Q Developer
+**Invisible Engineering – Dr. Werner Vogels**
 
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
+- **Dynamo và NoSQL:** Từ bài toán mở rộng của cơ sở dữ liệu truyền thống, AWS phát triển Dynamo, đặt nền móng cho cơ sở dữ liệu phân tán.
+- **AWS Nitro:** Chuyển các tác vụ mạng, lưu trữ và bảo mật sang phần cứng chuyên dụng, giúp tăng bảo mật.
+- **Serverless và Lambda:** Cải tiến nhờ Firecracker MicroVM và SnapStart, giảm thời gian khởi động.
+- **Distributed Time:** Dùng đồng hồ nguyên tử và hạ tầng mạng riêng để tăng độ chính xác trong hệ thống phân tán.
 
-### Những Gì Học Được
+**Thu Hẹp Khoảng Cách Kiểm Thử Trong Kỷ Nguyên GenAI (Mai Le – Katalon)**
 
-#### Tư Duy Thiết Kế
+- **Validation Gap:** AI viết code nhanh hơn, nhưng kiểm thử chưa theo kịp.
+- **Fragmented Context:** Thông tin về yêu cầu, tài liệu và kết quả kiểm thử nằm rải rác ở nhiều hệ thống.
+- **Agentic Workflows:** Đưa AI Agent vào xuyên suốt vòng đời phát triển phần mềm.
+- **AI-led, Human-governed:** AI chủ động làm việc, con người đặt giới hạn và chịu trách nhiệm cuối cùng.
 
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
+**AI Security Agent Và Tự Động Hóa Kiểm Thử Bảo Mật**
 
-#### Kiến Trúc Kỹ Thuật
+- **Khoảng cách bảo mật:** Phần mềm ra mắt nhanh nhưng kiểm thử bảo mật chậm hơn.
+- **AI Security Agent:** Hỗ trợ đánh giá tài liệu thiết kế, phân tích nguy cơ, rà soát mã nguồn và kiểm thử bảo mật.
+- **Chạy song song:** Rút ngắn thời gian kiểm thử so với cách làm thủ công.
 
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
+**AI-driven Development Lifecycle Và Tương Lai Phần Mềm**
 
-#### Chiến Lược Hiện Đại Hóa
+- **AI Assistant → AI Agents → Autonomous Agents:** Từ gợi ý code đến thực hiện trọn một tác vụ.
+- **AI-DLC:** Ba giai đoạn Inception, Construction và Operation nối thành một quy trình thống nhất.
+- **Spec-Driven Development:** Dùng bản đặc tả chi tiết để AI hiểu đúng yêu cầu.
+- **Kiro và Agent Client Protocol:** Môi trường phát triển hỗ trợ Agent, kết nối và điều phối các công cụ AI.
 
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
+**Quản Trị AI Với Amazon Q (Võ Xuân Minh Tuấn – AWS)**
 
-### Ứng Dụng Vào Công Việc
+- **Shadow AI:** Nhân viên tự dùng công cụ AI bên ngoài gây rủi ro bảo mật và làm dữ liệu bị phân tán.
+- **Amazon Q Business:** Kết nối với dữ liệu nội bộ để nhân viên khai thác thông tin.
+- **Amazon QuickSight:** Generative BI cho phép đặt câu hỏi bằng ngôn ngữ tự nhiên.
+- **Amazon Bedrock Agent Core Runtime:** Môi trường chạy tách biệt để kiểm soát các tác vụ của AI Agent.
 
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
+---
 
-### Trải nghiệm trong event
+### 4. Những gì học được
 
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
+Qua Dynamo, Nitro, Lambda và Firecracker, mình thấy hiệu năng, bảo mật và khả năng mở rộng đến từ thiết kế kiến trúc. Cloud giảm gánh nặng quản lý hạ tầng và là nền để xây hệ thống có thể mở rộng. Agentic AI là ý lớn thứ hai: các AI Agent có thể phối hợp làm một quy trình phức tạp, thay vì chỉ trả lời từng lệnh riêng lẻ.
 
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
+Từ các phiên của Katalon và AWS Security Agent, mình rút ra rằng kiểm thử và bảo mật phải chạy xuyên suốt quá trình phát triển, không chỉ ở bước cuối, vì AI viết code nhanh hơn khả năng kiểm tra của con người. Spec-Driven Development đi cùng ý đó: xác định yêu cầu và viết đặc tả rõ ràng trước khi làm việc với AI.
 
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
+Phiên quản trị AI nêu những thứ cần kiểm soát khi nhân viên dùng AI: dữ liệu, chi phí, quyền truy cập và kết quả do AI tạo ra. Giá trị của AI nằm ở kết quả nó mang lại, và người dùng vẫn phải đánh giá, kiểm chứng và chịu trách nhiệm về kết quả đó.
 
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
+---
 
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
+### 5. Ứng dụng vào công việc
 
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
+- Mình sẽ dùng AI Agent để phân tích yêu cầu, dựng cấu trúc dự án, viết code và tạo test case, bắt đầu từ một đặc tả viết rõ.
+- Mình sẽ viết unit test, kiểm tra các trường hợp ngoại lệ và xác thực kết quả do AI tạo ra.
+- Mình sẽ quản lý thông tin xác thực, quyền truy cập và bảo vệ dữ liệu.
+- Mình sẽ học thêm về Amazon Bedrock, AWS Lambda, Amazon S3 và các công cụ xây AI Agent.
 
-#### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+---
+
+### 6. Trải nghiệm trong event
+
+Mình tham dự cả ngày, từ 08:30 đến 17:00. Phần keynote của Dr. Werner Vogels về Invisible Engineering là phần mình nhớ nhất. Những câu chuyện về Dynamo, Nitro và Serverless cho thấy phía sau một dịch vụ ổn định là rất nhiều cải tiến kỹ thuật liên tục. Dr. Jens Lottner nói về Agentic AI tại Techcombank như một cách khuếch đại năng lực của con người, chứ không có ý thay thế con người.
+
+Các case study của Vinasoy, Agris và AMI Group cho mình thấy Cloud và AI được dùng ở nhiều lĩnh vực. Mỗi doanh nghiệp bắt đầu từ bài toán riêng rồi mới chọn công nghệ. Câu "Now go build" của Dr. Werner Vogels nhắc mình đừng dừng ở lý thuyết mà bắt tay vào làm.
+
+---
+
+### 7. Bài học rút ra
+
+Cloud và AI chỉ có ý nghĩa khi giải được một vấn đề cụ thể và cho kết quả rõ ràng. AI giúp phát triển nhanh hơn, nhưng kiểm thử và bảo vệ dữ liệu vẫn bắt buộc. Con người vẫn đặt yêu cầu, kiểm soát kết quả và chịu trách nhiệm về sản phẩm cuối cùng.
+
+---
+
+### 8. Một Số Hình Ảnh Khi Tham Gia Sự Kiện
+
+![Ảnh check-in AWS Cloud and AI Day](../../../images/4-EventParticipated/4.2-Event2/checkin.jpg)
+
+![Phiên AWS Security Agent – Proactive AppSec](../../../images/4-EventParticipated/4.2-Event2/session-security.jpg)
+
+![Phiên Adopt Agentic AI Without Losing Control](../../../images/4-EventParticipated/4.2-Event2/session-agentic.jpg)
+
+![Phiên From Sprints to AI-Native Delivery – TCBS](../../../images/4-EventParticipated/4.2-Event2/session-tcbs.jpg)

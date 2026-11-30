@@ -1,108 +1,186 @@
 ---
-title: "Bản đề xuất"
-date: 2024-01-01
+title: "Proposal"
+date: 2026-11-18
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-Tại phần này, bạn cần tóm tắt các nội dung trong workshop mà bạn **dự tính** sẽ làm.
+# Cost Guard for Windows Labs on AWS
+## Giải pháp bảo vệ credit ba lớp dùng Serverless
 
-# IoT Weather Platform for Lab Research  
-## Giải pháp AWS Serverless hợp nhất cho giám sát thời tiết thời gian thực  
+### 1. Tóm tắt điều hành
 
-### 1. Tóm tắt điều hành  
-IoT Weather Platform được thiết kế dành cho nhóm *ITea Lab* tại TP. Hồ Chí Minh nhằm nâng cao khả năng thu thập và phân tích dữ liệu thời tiết. Nền tảng hỗ trợ tối đa 5 trạm thời tiết, có khả năng mở rộng lên 10–15 trạm, sử dụng thiết bị biên Raspberry Pi kết hợp cảm biến ESP32 để truyền dữ liệu qua MQTT. Nền tảng tận dụng các dịch vụ AWS Serverless để cung cấp giám sát thời gian thực, phân tích dự đoán và tiết kiệm chi phí, với quyền truy cập giới hạn cho 5 thành viên phòng lab thông qua Amazon Cognito.  
+Cost Guard được thiết kế dành cho sinh viên và nhóm nhỏ thực hành AWS trên tài khoản Free Plan, nhằm ngăn máy lab Windows dùng hết credit của tài khoản. Hệ thống bảo vệ một máy Windows EC2 (t3.small) và giữ tổng chi phí dự án dưới ngân sách $20. Hệ thống chạy bằng các dịch vụ AWS serverless tại US East (N. Virginia) và có ba lớp bảo vệ: lịch dừng với EventBridge Scheduler và Lambda, bộ đo chi phí gần thời gian thực với Lambda, DynamoDB và Parameter Store, và lớp dự phòng với AWS Budgets và SNS. Cảnh báo được gửi qua email, và các dịch vụ hỗ trợ đều nằm trong AWS Free Tier; chi phí đáng kể duy nhất là máy Windows EC2.
 
-### 2. Tuyên bố vấn đề  
-*Vấn đề hiện tại*  
-Các trạm thời tiết hiện tại yêu cầu thu thập dữ liệu thủ công, khó quản lý khi có nhiều trạm. Không có hệ thống tập trung cho dữ liệu hoặc phân tích thời gian thực, và các nền tảng bên thứ ba thường tốn kém và quá phức tạp.  
+### 2. Tuyên bố vấn đề
 
-*Giải pháp*  
-Nền tảng sử dụng AWS IoT Core để tiếp nhận dữ liệu MQTT, AWS Lambda và API Gateway để xử lý, Amazon S3 để lưu trữ (bao gồm data lake), và AWS Glue Crawlers cùng các tác vụ ETL để trích xuất, chuyển đổi, tải dữ liệu từ S3 data lake sang một S3 bucket khác để phân tích. AWS Amplify với Next.js cung cấp giao diện web, và Amazon Cognito đảm bảo quyền truy cập an toàn. Tương tự như Thingsboard và CoreIoT, người dùng có thể đăng ký thiết bị mới và quản lý kết nối, nhưng nền tảng này hoạt động ở quy mô nhỏ hơn và phục vụ mục đích sử dụng nội bộ. Các tính năng chính bao gồm bảng điều khiển thời gian thực, phân tích xu hướng và chi phí vận hành thấp.  
+### Vấn đề hiện tại
 
-*Lợi ích và hoàn vốn đầu tư (ROI)*  
-Giải pháp tạo nền tảng cơ bản để các thành viên phòng lab phát triển một nền tảng IoT lớn hơn, đồng thời cung cấp nguồn dữ liệu cho những người nghiên cứu AI phục vụ huấn luyện mô hình hoặc phân tích. Nền tảng giảm bớt báo cáo thủ công cho từng trạm thông qua hệ thống tập trung, đơn giản hóa quản lý và bảo trì, đồng thời cải thiện độ tin cậy dữ liệu. Chi phí hàng tháng ước tính 0,66 USD (theo AWS Pricing Calculator), tổng cộng 7,92 USD cho 12 tháng. Tất cả thiết bị IoT đã được trang bị từ hệ thống trạm thời tiết hiện tại, không phát sinh chi phí phát triển thêm. Thời gian hoàn vốn 6–12 tháng nhờ tiết kiệm đáng kể thời gian thao tác thủ công.  
+Credit AWS Free Plan có giới hạn, và máy Windows EC2 tính phí theo giờ trong suốt thời gian chạy. Một máy t3.small chạy liên tục 24/7 tốn khoảng $31,04 mỗi tháng, vượt quá ngân sách credit $20, và một máy bị quên sau buổi lab vẫn tiếp tục tiêu credit. AWS Budgets có cảnh báo chi phí, nhưng dữ liệu billing chỉ cập nhật vài lần mỗi ngày và nó không tự dừng máy, nên không có cơ chế bảo vệ thời gian thực.
 
-### 3. Kiến trúc giải pháp  
-Nền tảng áp dụng kiến trúc AWS Serverless để quản lý dữ liệu từ 5 trạm dựa trên Raspberry Pi, có thể mở rộng lên 15 trạm. Dữ liệu được tiếp nhận qua AWS IoT Core, lưu trữ trong S3 data lake và xử lý bởi AWS Glue Crawlers và ETL jobs để chuyển đổi và tải vào một S3 bucket khác cho mục đích phân tích. Lambda và API Gateway xử lý bổ sung, trong khi Amplify với Next.js cung cấp bảng điều khiển được bảo mật bởi Cognito.  
+### Giải pháp
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+Cost Guard dùng ba lớp bảo vệ bổ sung cho nhau:
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+- **Lớp 1 — Lịch dừng (Schedule Guard):** EventBridge Scheduler tự dừng máy ngoài giờ lab. Lớp này không phụ thuộc dữ liệu billing nên đáng tin cậy nhất. Lịch chỉ dừng máy, còn bật máy thì vẫn làm tay để không tốn credit khi không ai dùng.
+- **Lớp 2 — Bộ đo chi phí (Cost Meter, đóng góp riêng):** Cứ 5 phút Lambda chạy một lần, ước tính chi phí máy đang chạy từ thời gian chạy và đơn giá đã cấu hình, rồi cộng thêm chi phí ước tính của các phiên trước trong tháng. Tổng vượt ngưỡng nội bộ thì Lambda dừng máy và gửi cảnh báo qua SNS.
+- **Lớp 3 — Budget dự phòng (Budget Backstop):** AWS Budgets theo dõi chi tiêu thực của tài khoản. Khi chi tiêu gần chạm giới hạn, Budgets gọi Lambda qua SNS để dừng máy, coi như lưới an toàn cuối cùng.
 
-*Dịch vụ AWS sử dụng*  
-- *AWS IoT Core*: Tiếp nhận dữ liệu MQTT từ 5 trạm, mở rộng lên 15.  
-- *AWS Lambda*: Xử lý dữ liệu và kích hoạt Glue jobs (2 hàm).  
-- *Amazon API Gateway*: Giao tiếp với ứng dụng web.  
-- *Amazon S3*: Lưu trữ dữ liệu thô (data lake) và dữ liệu đã xử lý (2 bucket).  
-- *AWS Glue*: Crawlers lập chỉ mục dữ liệu, ETL jobs chuyển đổi và tải dữ liệu.  
-- *AWS Amplify*: Lưu trữ giao diện web Next.js.  
-- *Amazon Cognito*: Quản lý quyền truy cập cho người dùng phòng lab.  
+### Lợi ích và ROI
 
-*Thiết kế thành phần*  
-- *Thiết bị biên*: Raspberry Pi thu thập và lọc dữ liệu cảm biến, gửi tới IoT Core.  
-- *Tiếp nhận dữ liệu*: AWS IoT Core nhận tin nhắn MQTT từ thiết bị biên.  
-- *Lưu trữ dữ liệu*: Dữ liệu thô lưu trong S3 data lake; dữ liệu đã xử lý lưu ở một S3 bucket khác.  
-- *Xử lý dữ liệu*: AWS Glue Crawlers lập chỉ mục dữ liệu; ETL jobs chuyển đổi để phân tích.  
-- *Giao diện web*: AWS Amplify lưu trữ ứng dụng Next.js cho bảng điều khiển và phân tích thời gian thực.  
-- *Quản lý người dùng*: Amazon Cognito giới hạn 5 tài khoản hoạt động.  
+Với kế hoạch dùng 120 giờ lab mỗi tháng, chi phí ước tính khoảng $7.12 mỗi tháng. Cũng máy đó chạy 24/7 sẽ tốn $31.04 mỗi tháng. Cost Guard giúp tránh khoảng $23.92 mỗi tháng, tương đương khoảng 77%, và giữ dự án dưới ngân sách $20. Lớp 2 cho biết chi phí trong vài phút sau khi máy khởi động, không cần chờ billing cập nhật. Đơn giá và ngưỡng chi phí lưu trong Parameter Store thay vì viết cứng trong code, nên hệ thống dùng lại được cho loại instance hoặc tài khoản khác.
 
-### 4. Triển khai kỹ thuật  
-*Các giai đoạn triển khai*  
-Dự án gồm 2 phần — thiết lập trạm thời tiết biên và xây dựng nền tảng thời tiết — mỗi phần trải qua 4 giai đoạn:  
-1. *Nghiên cứu và vẽ kiến trúc*: Nghiên cứu Raspberry Pi với cảm biến ESP32 và thiết kế kiến trúc AWS Serverless (1 tháng trước kỳ thực tập).  
-2. *Tính toán chi phí và kiểm tra tính khả thi*: Sử dụng AWS Pricing Calculator để ước tính và điều chỉnh (Tháng 1).  
-3. *Điều chỉnh kiến trúc để tối ưu chi phí/giải pháp*: Tinh chỉnh (ví dụ tối ưu Lambda với Next.js) để đảm bảo hiệu quả (Tháng 2).  
-4. *Phát triển, kiểm thử, triển khai*: Lập trình Raspberry Pi, AWS services với CDK/SDK và ứng dụng Next.js, sau đó kiểm thử và đưa vào vận hành (Tháng 2–3).  
+### Mục tiêu và phạm vi
 
-*Yêu cầu kỹ thuật*  
-- *Trạm thời tiết biên*: Cảm biến (nhiệt độ, độ ẩm, lượng mưa, tốc độ gió), vi điều khiển ESP32, Raspberry Pi làm thiết bị biên. Raspberry Pi chạy Raspbian, sử dụng Docker để lọc dữ liệu và gửi 1 MB/ngày/trạm qua MQTT qua Wi-Fi.  
-- *Nền tảng thời tiết*: Kiến thức thực tế về AWS Amplify (lưu trữ Next.js), Lambda (giảm thiểu do Next.js xử lý), AWS Glue (ETL), S3 (2 bucket), IoT Core (gateway và rules), và Cognito (5 người dùng). Sử dụng AWS CDK/SDK để lập trình (ví dụ IoT Core rules tới S3). Next.js giúp giảm tải Lambda cho ứng dụng web fullstack.  
+Cost Guard dành cho sinh viên và nhóm nhỏ chạy một máy lab Windows trên tài khoản AWS có credit hạn chế.
 
-### 5. Lộ trình & Mốc triển khai  
-- *Trước thực tập (Tháng 0)*: 1 tháng lên kế hoạch và đánh giá trạm cũ.  
-- *Thực tập (Tháng 1–3)*:  
-    - Tháng 1: Học AWS và nâng cấp phần cứng.  
-    - Tháng 2: Thiết kế và điều chỉnh kiến trúc.  
-    - Tháng 3: Triển khai, kiểm thử, đưa vào sử dụng.  
-- *Sau triển khai*: Nghiên cứu thêm trong vòng 1 năm.  
+Mục tiêu:
 
-### 6. Ước tính ngân sách  
-Có thể xem chi phí trên [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01)  
-Hoặc tải [tệp ước tính ngân sách](../attachments/budget_estimation.pdf).  
+- Tự động dừng máy khi hết giờ lab.
+- Dừng máy khi chi phí ước tính trong tháng đạt ngưỡng nội bộ (khoảng $14).
+- Dừng máy như phương án cuối cùng khi chi tiêu thực đạt 80% và 100% ngân sách $20.
+- Giữ tổng chi tiêu của dự án dưới $20.
 
-*Chi phí hạ tầng*  
-- AWS Lambda: 0,00 USD/tháng (1.000 request, 512 MB lưu trữ).  
-- S3 Standard: 0,15 USD/tháng (6 GB, 2.100 request, 1 GB quét).  
-- Truyền dữ liệu: 0,02 USD/tháng (1 GB vào, 1 GB ra).  
-- AWS Amplify: 0,35 USD/tháng (256 MB, request 500 ms).  
-- Amazon API Gateway: 0,01 USD/tháng (2.000 request).  
-- AWS Glue ETL Jobs: 0,02 USD/tháng (2 DPU).  
-- AWS Glue Crawlers: 0,07 USD/tháng (1 crawler).  
-- MQTT (IoT Core): 0,08 USD/tháng (5 thiết bị, 45.000 tin nhắn).  
+Tiêu chí hoàn thành:
 
-*Tổng*: 0,7 USD/tháng, 8,40 USD/12 tháng  
-- *Phần cứng*: 265 USD một lần (Raspberry Pi 5 và cảm biến).  
+- Lớp 1: máy được dừng lúc 22:00, có thể thấy trong log Lambda và bản ghi DynamoDB.
+- Lớp 2: với dữ liệu chi phí giả lập, máy được dừng trong vòng 5 phút sau khi đạt ngưỡng và có email cảnh báo.
+- Lớp 3: một thông báo thử trên budget topic làm máy dừng và gửi email xác nhận.
+- Cost Explorer sau khi dọn dẹp cho thấy tổng chi tiêu dưới $20, không còn instance hay ổ đĩa nào sót lại.
 
-### 7. Đánh giá rủi ro  
-*Ma trận rủi ro*  
-- Mất mạng: Ảnh hưởng trung bình, xác suất trung bình.  
-- Hỏng cảm biến: Ảnh hưởng cao, xác suất thấp.  
-- Vượt ngân sách: Ảnh hưởng trung bình, xác suất thấp.  
+Ngoài phạm vi: quản lý nhiều instance hoặc nhiều tài khoản, tự động bật máy, dashboard web, và kiểm soát chi phí cho các dịch vụ khác ngoài máy lab.
 
-*Chiến lược giảm thiểu*  
-- Mạng: Lưu trữ cục bộ trên Raspberry Pi với Docker.  
-- Cảm biến: Kiểm tra định kỳ, dự phòng linh kiện.  
-- Chi phí: Cảnh báo ngân sách AWS, tối ưu dịch vụ.  
+### 3. Kiến trúc giải pháp
 
-*Kế hoạch dự phòng*  
-- Quay lại thu thập thủ công nếu AWS gặp sự cố.  
-- Sử dụng CloudFormation để khôi phục cấu hình liên quan đến chi phí.  
+Hệ thống chạy trong một AWS Region (US East, N. Virginia) và chỉ dùng dịch vụ serverless hoặc managed. EventBridge điều phối lịch dừng và các lần kiểm tra chi phí định kỳ. Các hàm Lambda lo phần dừng máy và ước tính chi phí. DynamoDB ghi lại hoạt động từng phiên. SNS gửi thông báo. Parameter Store lưu cấu hình. Mỗi hàm Lambda có IAM role riêng với quyền tối thiểu.
 
-### 8. Kết quả kỳ vọng  
-*Cải tiến kỹ thuật*: Dữ liệu và phân tích thời gian thực thay thế quy trình thủ công. Có thể mở rộng tới 10–15 trạm.  
-*Giá trị dài hạn*: Nền tảng dữ liệu 1 năm cho nghiên cứu AI, có thể tái sử dụng cho các dự án tương lai.
+![Sơ đồ kiến trúc](../../images/2-Proposal/architecture.png)
+
+### Dịch vụ AWS sử dụng
+
+- **Amazon EC2 (Windows):** Máy lab được bảo vệ (t3.small, Windows Server). Tài khoản Free Plan chỉ cho chọn t3.micro, t3.small, t8i.micro và t8i.small; nhóm chọn t3.small (2 vCPU, 2 GiB), loại lớn hơn trong hai cỡ t3, vì 1 GiB quá ít cho Windows Server.
+- **Amazon EBS (gp3, 30 GB):** Ổ đĩa gốc của máy lab. Ổ này bị tính phí cả tháng, kể cả lúc máy tắt.
+- **Amazon EventBridge:** EventBridge Scheduler kích hoạt lịch dừng và chạy bộ đo chi phí mỗi 5 phút. Cả hai đều dùng lịch (schedule).
+- **AWS Lambda:** Chạy logic của từng lớp bảo vệ.
+- **Amazon DynamoDB:** Lưu hoạt động từng phiên và ước tính chi phí.
+- **Amazon SNS:** Gửi email cảnh báo khi vượt ngưỡng hoặc khi có lỗi.
+- **AWS Budgets:** Theo dõi chi tiêu thực và kích hoạt lớp bảo vệ cuối cùng.
+- **AWS Systems Manager Parameter Store:** Lưu đơn giá theo giờ, ngưỡng chi phí và hạn mức ngân sách.
+- **Amazon CloudWatch:** Thu thập log Lambda và cảnh báo khi hàm lỗi.
+- **AWS IAM:** Cấp role quyền tối thiểu cho từng hàm Lambda.
+- **AWS CloudFormation:** Đóng gói stack để triển khai lặp lại và dọn dẹp sạch sẽ.
+- **AWS Cost Explorer:** Đối chiếu chi phí ước tính với chi phí thực tế cuối dự án.
+
+### Thiết kế thành phần
+
+- **Lớp lịch dừng:** EventBridge Scheduler → Lambda ScheduleHandler → dừng EC2 theo lịch cố định và ghi sự kiện vào DynamoDB.
+- **Bộ đo chi phí:** EventBridge Scheduler (mỗi 5 phút) → Lambda CostMeter → đọc đơn giá và ngưỡng từ Parameter Store → tính chi phí ước tính từ bản ghi phiên trong DynamoDB → nếu vượt ngưỡng thì dừng máy và gửi cảnh báo SNS. Ngưỡng chỉ áp dụng cho chi phí chạy EC2; ổ EBS được tính riêng trong ngân sách.
+- **Budget dự phòng:** AWS Budgets alarm → SNS topic → Lambda BudgetBackstop → dừng máy → gửi email xác nhận.
+- **Thông báo:** Một SNS topic cho cảnh báo chi phí gửi người dùng; một SNS topic cho lỗi vận hành.
+- **Dữ liệu:** Bảng DynamoDB ghi sự kiện bật/tắt máy và ước tính chi phí định kỳ của từng phiên.
+- **Bảo mật:** Mỗi hàm Lambda có IAM role riêng, quyền dừng máy chỉ giới hạn cho instance đích.
+
+### 4. Triển khai kỹ thuật
+
+**Các giai đoạn triển khai**
+
+1. *Nghiên cứu và thiết kế kiến trúc*: Tìm hiểu các dịch vụ dùng trong dự án và thiết kế ba lớp bảo vệ (Tháng 1–2).
+2. *Ước tính chi phí và kiểm tra tính khả thi*: Dùng AWS Pricing Calculator để ước tính máy Windows và các dịch vụ hỗ trợ, và kiểm tra tổng chi phí vẫn dưới $20 (Tháng 2).
+3. *Điều chỉnh thiết kế để tối ưu chi phí và logic*: Chốt quy tắc chi phí của Lớp 2, ngưỡng và lịch, và giữ số giờ chạy theo kế hoạch 120 giờ mỗi tháng (Tháng 2–3).
+4. *Xây dựng, kiểm thử và xác thực*: Tạo nền tảng (IAM role, SNS topic, bảng DynamoDB, tham số Parameter Store, AWS Budget), sau đó triển khai và kiểm thử từng lớp: lịch dừng, ngưỡng với dữ liệu chi phí giả lập, và Budget dự phòng cùng các CloudWatch alarm. Kết thúc bằng bước xác thực end-to-end và đối chiếu chi phí ước tính với chi phí thực trong Cost Explorer (Tháng 3).
+
+**Yêu cầu kỹ thuật**
+
+- Tài khoản và quyền truy cập: Một tài khoản AWS có credit của Free Plan, một IAM user (không dùng root user) và Region US East (N. Virginia). Một địa chỉ email nhận cảnh báo chi phí và cảnh báo lỗi.
+- Tài nguyên được bảo vệ: Một máy lab Windows (t3.small) với ổ gốc gp3 30 GB, dự kiến chạy khoảng 120 giờ mỗi tháng.
+- Ba lớp bảo vệ: Dừng theo lịch (EventBridge Scheduler và Lambda), bộ đo chi phí mỗi 5 phút (EventBridge Scheduler, Lambda, DynamoDB và Parameter Store) và lớp dự phòng ngân sách (AWS Budgets, SNS và Lambda), mỗi hàm Lambda có IAM role riêng theo nguyên tắc quyền tối thiểu.
+- Giám sát và triển khai: Log và alarm CloudWatch cho lỗi của hàm, email SNS, và CloudFormation để triển khai lặp lại và xóa sạch khi kết thúc. Cuối dự án dùng Cost Explorer để so sánh chi phí ước tính với chi phí thực tế.
+
+### 5. Lộ trình & Mốc triển khai
+
+**Lộ trình dự án**
+
+- **Tháng 1 (07/09 – 06/10/2026):** Tham gia chương trình FCAJ, đọc nội quy thực tập và chuẩn bị môi trường làm việc. Sau đó học nền tảng AWS: tạo tài khoản, MFA, IAM, Budgets, Support, Console và CLI.
+- **Tháng 2 (07/10 – 06/11/2026):** Tìm hiểu các dịch vụ dùng trong dự án (Lambda, EventBridge, SNS, DynamoDB, Parameter Store, CloudWatch) và thiết kế ba lớp bảo vệ.
+- **Tháng 3 (07/11 – 14/12/2026):** Xây dựng, kiểm thử và xác thực giải pháp.
+  - Tuần 1: Nền tảng và Lớp 1, sau đó kiểm thử lịch dừng chạy đúng vào giờ đã đặt.
+  - Tuần 2: Lớp 2, sau đó kiểm thử ngưỡng bằng dữ liệu chi phí giả lập và kiểm tra máy dừng trong vòng 5 phút.
+  - Tuần 3: Lớp 3 và các CloudWatch alarm, sau đó kiểm thử thông báo budget và các alarm lỗi.
+  - Tuần 4: Xác thực end-to-end ba lớp, đối chiếu chi phí ước tính với chi phí thực trong Cost Explorer, và kiểm tra không còn tài nguyên nào chạy sau khi dọn dẹp.
+- **Sau triển khai:** Giữ giải pháp làm mẫu dùng lại; mở rộng cho loại instance hoặc tài khoản khác bằng cách đổi giá trị trong Parameter Store.
+
+### 6. Ước tính ngân sách
+
+Nhóm lập ước tính bằng AWS Pricing Calculator cho US East (N. Virginia), giá on-demand, theo kế hoạch dùng 120 giờ lab mỗi tháng (4 giờ mỗi ngày trong 30 ngày).
+
+Bản ước tính trên AWS Pricing Calculator: [link chia sẻ](https://calculator.aws/#/estimate?id=641acc2f03b075415ec10d1ab0de1590ab659dd9) và [file PDF](../../attachments/costguard-pricing-estimate.pdf).
+
+### Chi phí hạ tầng
+
+- Amazon EC2 Windows (t3.small): 120 giờ × $0.0392 mỗi giờ = $4.70 mỗi tháng. Trong Calculator, nhóm nhập thẳng mức dùng 120 Hours / Month và tách ổ đĩa sang mục EBS riêng.
+- Amazon EBS (gp3, 30 GB): $2.40 mỗi tháng, tính cả tháng kể cả khi máy tắt.
+- Địa chỉ Public IPv4: $0.005 mỗi giờ cho địa chỉ đang dùng, nên 120 giờ × $0.005 = $0.60 mỗi tháng (không có trong estimate của Calculator).
+- AWS Lambda: khoảng $0.02 mỗi tháng (8,700 yêu cầu và 1,087.5 GB-giây với 128 MB và 1 giây mỗi lần chạy), tính không có Free Tier.
+- Amazon DynamoDB (on-demand): khoảng $0.002 mỗi tháng (2,000 lần ghi, 7,500 đơn vị đọc và 0.001 GB lưu trữ), không đưa vào Calculator vì quá nhỏ.
+- Amazon CloudWatch: 3 alarm tiêu chuẩn × $0.10 = $0.30 mỗi tháng, cộng khoảng 0.01 GB log Lambda với $0.50 mỗi GB nạp vào (khoảng $0.005), tính không có Free Tier.
+- Parameter Store (tham số standard) và AWS Budgets (budget theo dõi): $0.00 mỗi tháng.
+- EventBridge Scheduler tính phí theo số lần gọi, và 14 triệu lần gọi đầu tiên mỗi tháng là miễn phí. Dự án dùng khoảng 8,700 lần mỗi tháng (lịch 5 phút cộng một lần dừng mỗi ngày), tương đương khoảng $0.009 mỗi tháng nếu không tính Free Tier.
+- Amazon SNS (US East, topic tiêu chuẩn): 1 triệu yêu cầu API đầu tiên và 1,000 thông báo email đầu tiên mỗi tháng là miễn phí. Dự án dùng khoảng 100 mỗi loại, nên chi phí là $0, và dưới $0.01 mỗi tháng nếu không tính Free Tier. Gửi tin tới Lambda thì không tính phí theo từng tin.
+
+**Tổng:** $7.12 mỗi tháng cho các dịch vụ trong Calculator (EC2, EBS và Lambda), và khoảng $8.05 khi thêm DynamoDB, địa chỉ Public IPv4, CloudWatch, EventBridge Scheduler và SNS, tất cả tính không có Free Tier. Cả hai đều dưới ngân sách $20.
+
+Để so sánh, cùng máy đó chạy 24/7 (730 giờ) tốn $31.04 mỗi tháng: $28.62 cho EC2, $2.40 cho EBS và khoảng $0.02 cho Lambda và DynamoDB.
+
+Ngưỡng nội bộ của Lớp 2 đặt ở khoảng 70% ngân sách ($14). Với đơn giá $0.0392 mỗi giờ, con số này tương đương khoảng 357 giờ chạy, cao hơn nhiều so với kế hoạch 120 giờ. Khoảng chênh này chừa chỗ cho độ trễ billing của Lớp 3.
+
+### Tối ưu chi phí
+
+- Giới hạn giờ chạy: nhờ lịch dừng và bật máy thủ công, máy chỉ chạy khoảng 120 giờ mỗi tháng thay vì 730.
+- Dùng các dịch vụ tính phí theo lượt dùng và nằm trong Free Tier: Lambda, DynamoDB on-demand, SNS và EventBridge.
+- Dùng tham số standard của Parameter Store, không tốn phí.
+- Dùng ổ gp3 30 GB (kích thước mặc định của image Windows), không thêm IOPS hay throughput.
+- So sánh các loại instance trong Pricing Calculator trước khi tạo máy và giữ loại nhỏ nhất vẫn chạy lab thoải mái.
+- Tránh dùng Elastic IP, vì bị tính phí khi đang được cấp phát.
+- Xóa toàn bộ tài nguyên sau khi demo và xác nhận bằng Cost Explorer.
+
+### 7. Đánh giá rủi ro
+
+#### Ma trận rủi ro
+
+- Hết credit giữa chừng vì một máy bị quên chạy hoặc một lớp bảo vệ lỗi: tác động cao, xác suất trung bình.
+- Ba người dùng chung một tài khoản AWS, nên một người có thể ghi đè cấu hình của người khác hoặc dừng máy đang được đồng đội dùng (ví dụ hạ ngưỡng để thử): tác động trung bình, xác suất trung bình.
+- Lịch đặt sai múi giờ khiến lệnh dừng chạy sai giờ. EventBridge rule đọc biểu thức cron theo UTC nên rất dễ lệch vài giờ: tác động trung bình, xác suất trung bình.
+- Lịch không bao giờ kích hoạt được hàm Lambda, vì biểu thức cron viết sai hoặc hàm không cấp quyền cho EventBridge gọi nó: tác động trung bình, xác suất trung bình.
+- Dữ liệu Budgets đến trễ hoặc bị hiểu sai, vì dữ liệu billing chỉ cập nhật vài lần mỗi ngày: tác động cao, xác suất cao (theo thiết kế).
+- Ước tính của Lớp 2 lệch so với hóa đơn thật: tác động trung bình, xác suất trung bình.
+- Một hàm Lambda dừng nhầm instance do cấu hình IAM role sai: tác động cao, xác suất thấp.
+
+#### Chiến lược giảm thiểu
+
+- Hết credit: Lớp 1 dừng máy mỗi ngày vào giờ cố định, Lớp 2 và Lớp 3 dừng máy khi chi phí tăng. Một lớp lỗi không làm mất hai lớp còn lại.
+- Dùng chung tài khoản: mỗi người dùng IAM user riêng, chỉ một người khởi chạy instance, và mọi thay đổi ngưỡng, đơn giá hay lịch phải báo cho cả nhóm và đặt lại sau khi thử.
+- Múi giờ: dùng EventBridge Scheduler cho lệnh dừng hằng ngày, vì nó cho đặt múi giờ rõ ràng (Asia/Ho_Chi_Minh) thay vì phải dựa vào UTC. Thử một lần với giờ dừng sau vài phút trước khi dựa vào nó.
+- Lịch không kích hoạt: kiểm tra biểu thức cron ở phần xem trước của lịch, và xác nhận hàm Lambda cho phép EventBridge gọi nó (resource-based policy). Xem số lần gọi và log sau lần thử đầu tiên.
+- Budgets trễ: chỉ coi Lớp 3 là lưới an toàn cuối, và dựa vào Lớp 2 để phản ứng nhanh.
+- Ước tính lệch: đặt ngưỡng thấp hơn ngân sách và đối chiếu ước tính với Cost Explorer cuối dự án.
+- Dừng nhầm máy: mỗi role Lambda chỉ có quyền dừng instance đích.
+
+#### Kế hoạch dự phòng
+
+- Nếu một lớp Lambda lỗi: dừng máy thủ công trên AWS Console và tắt các lịch EventBridge Scheduler.
+- Nếu hết credit giữa chừng: terminate máy Windows ngay.
+- Nếu ngân sách $20 không đủ: giảm số giờ lab mỗi ngày hoặc đổi sang loại instance nhỏ hơn rồi cập nhật ước tính.
+
+### 8. Kết quả kỳ vọng
+
+#### Cải tiến kỹ thuật
+
+- **Thời gian phản ứng:** Từ lúc chi phí ước tính đạt ngưỡng đến lúc máy bị dừng là dưới 5 phút, tức một chu kỳ của Cost Meter.
+- **Số lần dừng đúng:** Trong các bài kiểm thử, mỗi lớp dừng máy đúng mọi lần cần dừng, và không bao giờ dừng khi chi phí còn dưới ngưỡng. Workshop ghi lại số lần chạy thử và kết quả.
+- **Chi tiêu:** Tổng chi tiêu dự án dưới $20, xác nhận lại bằng Cost Explorer sau khi dọn dẹp.
+- **Khả năng quan sát:** Có thể theo dõi cả ba lớp qua log Lambda, email SNS và bản ghi phiên trong DynamoDB.
+
+#### Giá trị dài hạn
+
+Vì instance ID, đơn giá theo giờ và ngưỡng đều lưu trong Parameter Store, cùng một hệ thống có thể bảo vệ một tài khoản lab Windows khác chỉ bằng cách đổi các giá trị đó, không cần sửa code.

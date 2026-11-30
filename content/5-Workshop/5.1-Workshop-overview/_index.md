@@ -1,18 +1,22 @@
 ---
-title : "Introduction"
-date : 2024-01-01 
-weight : 1 
-chapter : false
-pre : " <b> 5.1. </b> "
+title: "Introduction"
+date: 2026-11-18
+weight: 1
+chapter: false
+pre: " <b> 5.1. </b> "
 ---
 
-#### VPC endpoints
-+ **VPC endpoints** are virtual devices. They are horizontally scaled, redundant, and highly available VPC components. They allow communication between your compute resources and AWS services without imposing availability risks.
-+ Compute resources running in VPC can access  **Amazon S3**  using a Gateway endpoint. PrivateLink interface endpoints can be used by compute resources running in VPC or on-premises.
+#### Cost Guard
+
+- A Windows EC2 instance is billed by the hour. A t3.small left running 24/7 costs about $31.04 per month, more than the $20 credit budget of this project.
+- AWS Budgets can warn about cost, but its billing data refreshes only a few times per day, so it cannot stop a forgotten machine in time on its own. Cost Guard stops the machine automatically with three serverless layers.
 
 #### Workshop overview
-In this workshop, you will use two VPCs. 
-+ **"VPC Cloud"** is for cloud resources such as a  **Gateway endpoint** and an EC2 instance to test with. 
-+ **"VPC On-Prem"** simulates an on-premises environment such as a factory or corporate datacenter. An EC2 instance running strongSwan VPN software has been deployed in "VPC On-prem" and automatically configured to establish a Site-to-Site VPN tunnel with AWS Transit Gateway. This VPN simulates connectivity from an on-premises location to the AWS cloud. To minimize costs, only one VPN instance is provisioned to support this workshop. When planning VPN connectivity for your production workloads, AWS recommends using multiple VPN devices for high availability.
 
-![overview](/images/5-Workshop/5.1-Workshop-overview/diagram1.png)
+In this workshop, you will deploy Cost Guard with one CloudFormation template. The three layers work independently, and each one covers the weakness of the others.
+
+- **Layer 1 – Schedule Guard:** EventBridge Scheduler and a Lambda function stop the instance every day at 22:00 (Asia/Ho_Chi_Minh), whether or not anyone remembers.
+- **Layer 2 – Cost Meter:** a Lambda function runs every 5 minutes, estimates the monthly cost from the running time and the hourly price, and stops the instance when the estimate reaches about $14.
+- **Layer 3 – Budget Backstop:** an AWS Budget follows the real bill, and at 80% and 100% of $20 it triggers a Lambda function that stops the instance.
+
+![overview](../../images/5-Workshop/5.1-Workshop-overview/diagram1.png)

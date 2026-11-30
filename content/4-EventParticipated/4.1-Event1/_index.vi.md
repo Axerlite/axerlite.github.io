@@ -1,125 +1,106 @@
 ---
-title: "Event 1"
-date: 2024-01-01
+title: "Buildrathon Kickoff: Code the Future with CMC Global"
+date: 2026-09-26
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+### Tổng Hợp Thu Hoạch
 
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+| | |
+|---|---|
+| **Thời gian** | 09:00 – 12:00, ngày 26/09/2026 |
+| **Đơn vị tổ chức** | Amazon Web Services Viet Nam Company Limited |
+| **Địa điểm** | Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh |
+| **Vai trò** | Người tham dự |
 
-### Mục Đích Của Sự Kiện
+---
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+### 1. Mục Đích Của Sự Kiện
 
-### Danh Sách Diễn Giả
+Buổi Kickoff FCAJ Buildrathon 2026 – Season 01 mở màn cho mùa giải mới, bắt đầu hành trình 6 tháng học hỏi, thực hành và giải các bài toán về AI và Cloud.
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+Ngoài phần giới thiệu cuộc thi, chương trình có talkshow **"The Thinking Behind Building The Bot"** do CMC Global phối hợp cùng VietAWS tổ chức. Talkshow chia sẻ kinh nghiệm thực tế khi xây dựng và triển khai AI Agent trong doanh nghiệp.
 
-### Nội Dung Nổi Bật
+Người tham dự cũng được trao đổi trực tiếp với các chuyên gia, cùng phân tích một số bài toán kỹ thuật, và có buổi tư vấn, phỏng vấn 1-1 với Phòng Tuyển dụng CMC Global để tìm hiểu về định hướng nghề nghiệp.
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+---
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+### 2. Danh Sách Diễn Giả
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+- **Thien Lu** – Program Manager, FCAJ
+- **Truong Bui** – Tech Lead, CMC Global
+- **Phong Pham** – Program Manager, FCAJ
+- **Đại diện Phòng Tuyển dụng CMC Global** – Tư vấn, trao đổi và định hướng nghề nghiệp cho người tham gia
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
+---
 
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
+### 3. Nội Dung Nổi Bật
 
-#### Domain-Driven Design (DDD)
+**Cách Nghĩ Về AI Agent Trong Doanh Nghiệp**
 
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
+Một phần đáng chú ý là cách xây dựng AI Agent và đưa nó vào giải quyết những việc thật trong doanh nghiệp.
 
-#### Event-Driven Architecture
+- **Nghĩ về kiến trúc trước:** Trước khi viết code, cần xác định rõ cấu trúc hệ thống và luồng dữ liệu, để việc phát triển sau đó dễ hơn.
+- **Nhìn từ góc độ doanh nghiệp:** Một AI Agent chạy được thôi là chưa đủ. Còn phải tính đến hiệu năng, bảo mật và chi phí vận hành.
 
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
+**Phân Tích Bài Test Cùng Chuyên Gia**
 
-#### Compute Evolution
+Phần phân tích các bài test thực tế cho thấy cách xử lý những vấn đề kỹ thuật hay gặp.
 
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
+- **Phân tích bài test:** Cách bóc tách yêu cầu, những lỗi dễ mắc và cách chọn hướng giải phù hợp.
+- **Kinh nghiệm thực tế:** Các chuyên gia kể về những khó khăn khi triển khai dự án.
 
-#### Amazon Q Developer
+**Kết Nối Nghề Nghiệp Và Tinh Thần Cộng Đồng**
 
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
+- **Trao đổi 1-1 với HR của CMC Global:** Tìm hiểu yêu cầu công việc và nhận góp ý về năng lực của mình.
+- **Tinh thần Pay It Forward:** VietAWS và CMC Global tạo ra một môi trường chia sẻ kiến thức, kinh nghiệm và kết nối những người cùng đam mê công nghệ.
 
-### Những Gì Học Được
+---
 
-#### Tư Duy Thiết Kế
+### 4. Những gì học được
 
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
+Trước khi làm Bot, cần xác định kiến trúc và luồng xử lý tổng thể, rồi mới đến từng tính năng. Mình hiểu rõ hơn vì sao phải làm theo thứ tự đó. Một sản phẩm AI cần giải được một vấn đề cụ thể của người dùng.
 
-#### Kiến Trúc Kỹ Thuật
+Yêu cầu phức tạp nên chia thành các phần nhỏ để dễ làm, dễ kiểm tra và dễ chỉnh sửa. Bot cũng cần xử lý lỗi, các trường hợp ngoại lệ và thời gian phản hồi thì mới chạy ổn định.
 
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
+Qua buổi chia sẻ của HR CMC Global, mình biết rõ hơn những kỹ năng và kiến thức cần có khi ứng tuyển vị trí công nghệ. Tham gia dự án và thử thách thực tế cho mình kinh nghiệm và sản phẩm cụ thể để đưa vào hồ sơ.
 
-#### Chiến Lược Hiện Đại Hóa
+---
 
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
+### 5. Ứng dụng vào công việc
 
-### Ứng Dụng Vào Công Việc
+- Mình sẽ thiết kế kiến trúc và xác định luồng xử lý trước, rồi mới làm từng chức năng, thay vì bắt đầu từ các chức năng rời rạc.
+- Mình sẽ chia nhỏ bài toán để chuẩn bị cho các thử thách của FCAJ Buildrathon 2026 và phối hợp với nhóm dễ hơn.
+- Mình sẽ thử các công cụ AI Agent có thể tự động hóa những việc lặp lại hằng ngày để tiết kiệm thời gian.
 
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
+---
 
-### Trải nghiệm trong event
+### 6. Trải nghiệm trong event
 
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
+Mình tham dự buổi Kickoff FCAJ Buildrathon 2026 (Season 01) và talkshow của CMC Global cùng VietAWS. Không khí khá sôi nổi, có nhiều người quan tâm đến AI và Cloud.
 
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
+Anh Truong Bui (Tech Lead, CMC Global), anh Thien Lu và anh Phong Pham (Program Manager, FCAJ) chia sẻ từ nhiều góc nhìn, từ kỹ thuật đến cách tổ chức và triển khai dự án thực tế. Nội dung dễ hiểu và nói về những vấn đề mình có thể gặp khi đi làm.
 
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
+Phần phân tích bài test để lại cho mình ấn tượng nhất. Nhìn các chuyên gia tách vấn đề và chọn hướng giải, mình thấy cách tiếp cận cũng quan trọng ngang kiến thức kỹ thuật.
 
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
+Buổi tư vấn 1-1 với Phòng Tuyển dụng CMC Global cho mình biết thêm về môi trường làm việc thực tế và những kỹ năng doanh nghiệp đang tìm. Mình cũng thích tinh thần chia sẻ và giúp đỡ nhau của cộng đồng VietAWS và CMC Global.
 
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
+---
 
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
+### 7. Bài học rút ra
 
-#### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+Trước khi làm sản phẩm, nên nhìn tổng thể cấu trúc hệ thống và cách các thành phần phối hợp. Kiến trúc hợp lý giúp phát triển, bảo trì và mở rộng về sau dễ hơn. Lý thuyết chỉ có ý nghĩa khi áp dụng vào bài toán cụ thể, và phải tự làm mới thấy khó khăn cùng chỗ mình còn thiếu. Trao đổi với chuyên gia, đồng nghiệp và nhà tuyển dụng cũng giúp mình mở rộng góc nhìn và có thêm định hướng nghề nghiệp.
+
+---
+
+### 8. Một Số Hình Ảnh Khi Tham Gia Sự Kiện
+
+![Ảnh check-in tại buổi Kickoff](../../../images/4-EventParticipated/4.1-Event1/checkin.jpg)
+
+![Phiên Triage Bot – From a triage idea to production](../../../images/4-EventParticipated/4.1-Event1/session.jpg)
+
+![Ảnh chụp chung của người tham dự](../../../images/4-EventParticipated/4.1-Event1/group.jpg)
+
+![Người tham dự trong chương trình](../../../images/4-EventParticipated/4.1-Event1/audience.jpg)

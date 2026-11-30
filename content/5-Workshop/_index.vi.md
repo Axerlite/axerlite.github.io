@@ -1,33 +1,58 @@
 ---
 title: "Workshop"
-date: 2024-01-01
+date: 2026-11-18
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+# Cost Guard: Bảo vệ credit máy lab Windows trên AWS bằng ba lớp serverless
 
+#### Nhóm thực hiện
 
-# Đảm bảo truy cập Hybrid an toàn đến S3 bằng cách sử dụng VPC endpoint
+**Tên nhóm:** AwsAILearner67
+
+Các thành viên đã tham gia dự án:
+
+| Họ và tên | MSSV | Email |
+| --- | --- | --- |
+| Nguyễn Đức Bình | SE182383 | binhndse182383@fpt.edu.vn |
+| Lại Nguyễn Tấn Hải | SE193209 | tanhai21052005@gmail.com |
+| Phạm Đức Anh | SE204216 | ducanhp8082001@gmail.com |
 
 #### Tổng quan
 
-**AWS PrivateLink** cung cấp kết nối riêng tư đến các dịch vụ aws từ VPCs hoặc trung tâm dữ liệu (on-premise) mà không làm lộ lưu lượng truy cập ra ngoài public internet.
+Máy Windows EC2 tính tiền theo giờ. Chỉ cần quên tắt một máy là ngân sách credit nhỏ có thể cạn sau vài ngày. Ví dụ, máy t3.small chạy liên tục 24/7 tốn khoảng $31.04 mỗi tháng, vượt ngân sách credit $20 của dự án. AWS Budgets cảnh báo được chi phí, nhưng dữ liệu hóa đơn cập nhật trễ nên tự nó không dừng máy kịp.
 
-Trong bài lab này, chúng ta sẽ học cách tạo, cấu hình, và kiểm tra VPC endpoints để cho phép workload của bạn tiếp cận các dịch vụ AWS mà không cần đi qua Internet công cộng.
+Trong workshop này, bạn xây dựng **Cost Guard**, hệ thống serverless tự động dừng máy lab. Cost Guard gồm ba lớp độc lập, lớp này bù cho điểm yếu của lớp kia:
 
-Chúng ta sẽ tạo hai loại endpoints để truy cập đến Amazon S3: gateway vpc endpoint và interface vpc endpoint. Hai loại vpc endpoints này mang đến nhiều lợi ích tùy thuộc vào việc bạn truy cập đến S3 từ môi trường cloud hay từ trung tâm dữ liệu (on-premise).
-+ **Gateway** - Tạo gateway endpoint để gửi lưu lượng đến Amazon S3 hoặc DynamoDB using private IP addresses. Bạn điều hướng lưu lượng từ VPC của bạn đến gateway endpoint bằng các bảng định tuyến (route tables)
-+ **Interface** - Tạo interface endpoint để gửi lưu lượng đến các dịch vụ điểm cuối (endpoints) sử dụng Network Load Balancer để phân phối lưu lượng. Lưu lượng dành cho dịch vụ điểm cuối được resolved bằng DNS.
+- **Lớp 1 – Schedule Guard:** dừng máy lúc 22:00 mỗi ngày (Asia/Ho_Chi_Minh), dù có ai nhớ tắt máy hay không.
+- **Lớp 2 – Cost Meter:** chạy 5 phút một lần, ước tính chi phí trong tháng dựa trên thời gian máy chạy và đơn giá theo giờ, rồi dừng máy khi ước tính chạm ngưỡng khoảng $14.
+- **Lớp 3 – Budget Backstop:** một AWS Budget theo dõi hóa đơn thật. Khi chi phí chạm 80% và 100% của $20, Budget báo qua SNS để một hàm Lambda dừng máy.
+
+Toàn bộ hệ thống deploy bằng một template CloudFormation. Sau đó bạn kiểm thử từng lớp, rà soát bảo mật và chi phí, cuối cùng xóa hết tài nguyên để không phát sinh thêm phí.
+
+#### Các dịch vụ AWS sử dụng
+
+- **Amazon EC2 và Amazon EBS:** máy lab Windows mà Cost Guard bảo vệ.
+- **Amazon EventBridge Scheduler:** lệnh dừng hằng ngày và lần chạy 5 phút của bộ đo chi phí.
+- **AWS Lambda:** logic của ba lớp.
+- **Amazon DynamoDB:** bản ghi mọi hành động và ước tính chi phí.
+- **Amazon SNS:** email cảnh báo và đường nối giữa Budgets với Lambda.
+- **AWS Budgets:** ngân sách hằng tháng và các cảnh báo 80%, 100%.
+- **AWS Systems Manager Parameter Store:** đơn giá, ngưỡng và hạn mức ngân sách.
+- **Amazon CloudWatch:** log và alarm cho lỗi của hàm.
+- **AWS IAM:** một role quyền tối thiểu cho từng hàm.
+- **AWS CloudFormation:** toàn bộ hệ thống trong một stack.
+- **AWS Cost Explorer:** so sánh chi phí thật với dự toán sau khi dọn dẹp.
 
 #### Nội dung
 
-1. [Tổng quan về workshop](5.1-Workshop-overview/)
-2. [Chuẩn bị](5.2-Prerequiste/)
-3. [Truy cập đến S3 từ VPC](5.3-S3-vpc/)
-4. [Truy cập đến S3 từ TTDL On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (làm thêm)](5.5-Policy/)
-6. [Dọn dẹp tài nguyên](5.6-Cleanup/)
+1. [Giới thiệu](5.1-Workshop-overview/)
+2. [Các bước chuẩn bị](5.2-Prerequisite/)
+3. [Triển khai nền tảng](5.3-Foundation/)
+4. [Lớp 1 – Schedule Guard](5.4-Layer1-Schedule/)
+5. [Lớp 2 – Cost Meter](5.5-Layer2-CostMeter/)
+6. [Lớp 3 – Budget Backstop và giám sát](5.6-Layer3-Backstop/)
+7. [Rà soát bảo mật và chi phí](5.7-Security/)
+8. [Dọn dẹp tài nguyên](5.8-Cleanup/)
