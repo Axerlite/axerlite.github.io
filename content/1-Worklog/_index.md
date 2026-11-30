@@ -1,28 +1,35 @@
 ---
-title: "Week 12 Worklog"
-date: 2026-11-30
-weight: 12
+title: "Worklog"
+date: 2024-01-01
+weight: 1
 chapter: false
-pre: " <b> 1.12. </b> "
+pre: " <b> 1. </b> "
 ---
 
-### Week 12 Objectives:
+**On this page**, you will find a comprehensive summary of my 12-week internship progress at the **AWS First Cloud AI Journey (FCAJ)** program. Throughout this 3-month period, I progressed from mastering core AWS cloud fundamentals to architecting, developing, and deploying **CostGuard**—an automated serverless cost-monitoring and EC2 auto-stop system.
 
-* Complete all remaining sections of the internship report (**Blogs Posted**, **Events Participated**, **Self-Assessment**, and **Sharing & Feedback**) in bilingual English/Vietnamese.
-* Deploy the finalized Hugo report site to **GitHub Pages** and prepare the final presentation deck for the **CostGuard** capstone defense.
+Below is the weekly breakdown of key milestones and tasks completed during the internship:
 
-### Tasks carried out this week:
+**Week 1:** [Getting familiar with AWS fundamentals, IAM, VPC, and core cloud services](1.1-week1/)
 
-| Day | Task | Start Date | Completion Date | Reference Material |
-| --- | --- | --- | --- | --- |
-| Mon | - Authored and finalized **Technical Blog** posts sharing insights on AWS Serverless cost optimization and practical lessons using Python `boto3` | 11/30/2026 | 11/30/2026 | Team Engineering Docs |
-| Tue | - Compiled the list of workshops and events (**Events Participated**) attended during the 3-month FCAJ internship <br> - Completed the **Self-Assessment** and **Sharing and Feedback** sections | 12/01/2026 | 12/01/2026 | FCAJ Report Template |
-| Wed | - Audited the entire Hugo site (`axerlite.github.io`) for layout consistency, internal navigation links, screenshots, and seamless English/Vietnamese language switching | 12/02/2026 | 12/02/2026 | GitHub Pages |
-| Thu | - Built the final presentation slides for **CostGuard** and rehearsed the **Live Demo** showcasing automated EC2 shutdown and SNS email notifications | 12/03/2026 | 12/04/2026 | Team Presentation Deck |
-| Fri | - Submitted the finalized internship report URL to the **First Cloud AI Journey (FCAJ)** organizers and completed final preparations for the capstone defense | 12/04/2026 | 12/04/2026 | FCAJ Portal |
+**Week 2:** [Deep diving into Amazon EC2, S3 storage, and forming the project team](1.2-week2/)
 
-### Week 12 Achievements:
+**Week 3:** [Analyzing cloud cost optimization problems and finalizing the CostGuard project scope](1.3-week3/)
 
-* Completed 100% of the bilingual (English/Vietnamese) internship report on Hugo and successfully published it to **GitHub Pages** via an automated GitHub Actions CI/CD pipeline.
-* Finalized the presentation slide deck and **Live Demo** script for **CostGuard**, ready for review by the FCAJ mentor panel.
-* Consolidated 12 weeks of hands-on experience across AWS Serverless architecture, IAM security, cloud cost optimization, agile teamwork, and technical documentation.
+**Week 4:** [Designing the serverless architecture, writing the Project Proposal, and estimating costs](1.4-week4/)
+
+**Week 5:** [Setting up Amazon DynamoDB tables for session tracking and AWS SSM Parameter Store](1.5-week5/)
+
+**Week 6:** [Configuring AWS CloudTrail and Amazon EventBridge rules to capture resource events](1.6-week6/)
+
+**Week 7:** [Developing the core AWS Lambda function in Python (Boto3) to inspect idle EC2 instances](1.7-week7/)
+
+**Week 8:** [Implementing automated EC2 stop logic and state updates in DynamoDB](1.8-week8/)
+
+**Week 9:** [Integrating Amazon SNS for automated email alerts and threshold notifications](1.9-week9/)
+
+**Week 10:** [Conducting end-to-end testing, handling edge cases, and refining IAM least-privilege policies](1.10-week10/)
+
+**Week 11:** [Writing the step-by-step hands-on Workshop guide and verifying resource cleanup procedures](1.11-week11/)
+
+**Week 12:** [Finalizing the internship report, technical blogs, and preparing for the final presentation](1.12-week12/)
