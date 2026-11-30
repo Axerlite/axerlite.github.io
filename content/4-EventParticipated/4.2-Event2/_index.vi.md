@@ -3,7 +3,7 @@ title: "Buổi Meet Up Đầy Năng Lượng: First Cloud AI Journey"
 date: 2026-11-30
 weight: 3
 chapter: false
-pre: " <b> 4.3. </b> "
+pre: " <b> 4.2. </b> "
 ---
 
 ### Tổng Hợp Thu Hoạch

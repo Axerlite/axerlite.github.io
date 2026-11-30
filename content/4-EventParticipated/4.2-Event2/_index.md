@@ -3,7 +3,7 @@ title: "First Cloud AI Journey – Energetic Meet Up"
 date: 2026-11-30
 weight: 3
 chapter: false
-pre: " <b> 4.3. </b> "
+pre: " <b> 4.2. </b> "
 ---
 
 ### Summary Report

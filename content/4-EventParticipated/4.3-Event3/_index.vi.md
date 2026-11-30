@@ -1,5 +1,5 @@
 ---
-title: "Buổi Meet Up Đầy Năng Lượng: First Cloud AI Journey"
+title: "Smart Plushies for Children"
 date: 2026-11-30
 weight: 3
 chapter: false

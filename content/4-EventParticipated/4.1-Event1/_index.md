@@ -3,7 +3,7 @@ title: "AWS Cloud and AI Day"
 date: 2026-11-30
 weight: 2
 chapter: false
-pre: " <b> 4.2. </b> "
+pre: " <b> 4.1. </b> "
 ---
 
 ### Summary Report

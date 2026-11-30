@@ -1,5 +1,5 @@
 ---
-title: "First Cloud AI Journey – Energetic Meet Up"
+title: "Smart Plushies for Children"
 date: 2026-11-30
 weight: 3
 chapter: false
