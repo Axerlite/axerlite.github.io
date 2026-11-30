@@ -1,58 +1,28 @@
 ---
 title: "Worklog Tuần 6"
-date: 2024-01-01
-weight: 1
+date: 2026-11-30
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 6:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Tìm hiểu và cấu hình **AWS CloudTrail** để theo dõi lịch sử gọi API (`RunInstances`, `StartInstances`, `StopInstances`) trong tài khoản AWS.
+* Thiết lập **Amazon EventBridge** để bắt các sự kiện thay đổi trạng thái EC2 theo thời gian thực và kích hoạt hàm Lambda xử lý.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc đã triển khai trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Nghiên cứu cơ chế ghi nhật ký quản trị của **AWS CloudTrail** (Management Events, Data Events, Event History và Trail lưu trữ về S3) | 19/10/2026 | 19/10/2026 | <https://docs.aws.amazon.com/cloudtrail/> |
+| 3 | - **Thực hành:** Khởi tạo một Trail trong AWS CloudTrail kết nối với Amazon S3 bucket <br> - Kiểm tra cấu trúc JSON của sự kiện API khi người dùng khởi tạo hoặc bật EC2 instance | 20/10/2026 | 20/10/2026 | AWS Management Console |
+| 4 | - Tìm hiểu cách viết **Event Pattern** trên **Amazon EventBridge** để lọc chính xác sự kiện `EC2 Instance State-change Notification` (`running`, `stopped`, `terminated`) | 21/10/2026 | 21/10/2026 | <https://docs.aws.amazon.com/eventbridge/> |
+| 5 | - **Thực hành:** Tạo hai EventBridge Rule cho CostGuard: <br>&emsp; + Rule 1: Bắt sự kiện EC2 chuyển sang trạng thái `running` để ghi nhận mốc thời gian bắt đầu phiên <br>&emsp; + Rule 2: Lịch chạy định kỳ (mỗi 15 phút) để quét toàn bộ các instance đang chạy | 22/10/2026 | 23/10/2026 | AWS Management Console |
+| 6 | - Kiểm thử luồng kích hoạt từ EventBridge sang Lambda thử nghiệm, xác nhận payload sự kiện truyền sang đúng định dạng JSON mong muốn | 23/10/2026 | 23/10/2026 | Nhật ký kiểm thử nhóm |
 
 ### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Nắm vững cách thức giám sát và truy vết hoạt động API trên AWS bằng **AWS CloudTrail**, giúp xác định chính xác thời điểm và người dùng khởi tạo các tài nguyên EC2.
+* Cấu hình thành công hệ thống bắt sự kiện lai (Hybrid Event-Driven) trên **Amazon EventBridge**, kết hợp giữa việc lắng nghe sự kiện thay đổi trạng thái tức thì và lịch quét định kỳ.
+* Đảm bảo mọi hành động bật/tắt EC2 đều được ghi nhận đầy đủ và truyền tải chính xác sang tầng xử lý **AWS Lambda** để chuẩn bị cho bước lập trình logic nghiệp vụ ở Tuần 7.

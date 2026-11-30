@@ -1,57 +1,32 @@
 ---
 title: "Week 3 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-30
+weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 3 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Understand the Serverless computing paradigm on AWS, focusing on **AWS Lambda** and **Amazon EventBridge**.
+* Analyze real-world cloud cost optimization challenges and finalize the **CostGuard** project scope with the team.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks carried out this week:
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Mon | - Studied Serverless design principles and Event-driven Architecture on AWS <br> - Explored AWS Lambda internals (Runtimes, Execution Roles, Cold Starts, Timeouts, Memory allocation) | 09/28/2026 | 09/28/2026 | <https://cloudjourney.awsfcaj.com/> |
+| Tue | - **Practice:** Created the first AWS Lambda function using the Python runtime <br> - Attached an IAM Execution Role and inspected execution logs in Amazon CloudWatch Logs | 09/29/2026 | 09/29/2026 | <https://docs.aws.amazon.com/lambda/> |
+| Wed | - Studied Amazon EventBridge (Schedule Rules, Event Patterns, Cron/Rate expressions) <br> - **Practice:** Configured a scheduled rule to periodically trigger a Lambda function | 09/30/2026 | 09/30/2026 | <https://docs.aws.amazon.com/eventbridge/> |
+| Thu | - Held a team analysis session on cloud waste: developers and students frequently leave EC2 instances running after work or labs <br> - Evaluated existing approaches (AWS Instance Scheduler vs. a lightweight custom serverless solution) | 10/01/2026 | 10/01/2026 | FCAJ Team Discussion |
+| Fri | - Finalized the capstone topic **CostGuard** (Serverless AWS Cost Monitoring & Automated EC2 Shutdown System) <br> - Defined the core AWS service stack and distributed research tasks among the 3 team members | 10/02/2026 | 10/02/2026 | FCAJ Team Discussion |
 
 ### Week 3 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Gained a clear understanding of Serverless architecture and how **Amazon EventBridge** pairs with **AWS Lambda** to automate recurring operational tasks without maintaining always-on servers.
+* Successfully deployed a Python-based Lambda function, configured least-privilege IAM Execution Roles, and verified runtime diagnostics via CloudWatch Logs.
+* Completed requirement analysis and officially scoped the **CostGuard** project with the following core goals:
+  * Automatically detect running EC2 instances that remain idle or exceed configured runtime thresholds.
+  * Enable dynamic threshold and tag-based whitelist configuration via **AWS SSM Parameter Store**.
+  * Track session states in **Amazon DynamoDB** and deliver automated email alerts via **Amazon SNS**.
+* Aligned on the Week 4 roadmap to finalize the system architecture diagram and draft the Project Proposal.

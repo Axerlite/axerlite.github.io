@@ -1,59 +1,28 @@
 ---
 title: "Worklog Tuần 8"
-date: 2024-01-01
-weight: 1
+date: 2026-11-30
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 8:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Hoàn thiện tính năng tự động dừng các EC2 instance nhàn rỗi (`ec2:StopInstances`) khi vượt ngưỡng thời gian quy định.
+* Cập nhật trạng thái và lịch sử hành động vào bảng **Amazon DynamoDB** (`CostGuardSessions`), đồng thời tối ưu quyền hạn **IAM Execution Role** theo nguyên tắc đặc quyền tối thiểu.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc đã triển khai trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - **Lập trình:** Bổ sung hàm thực thi `ec2_client.stop_instances()` cho các instance vi phạm ngưỡng thời gian khi tắt chế độ `dry-run` <br> - Xử lý ngoại lệ (`ClientError`) đối với các trường hợp instance đang ở trạng thái chuyển tiếp (`pending`, `stopping`) | 02/11/2026 | 02/11/2026 | <https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/ec2.html> |
+| 3 | - **Lập trình:** Viết hàm ghi nhận kết quả thực thi vào bảng **DynamoDB** `CostGuardSessions` (lưu `LastAction`, `StoppedAt`, `IdleDurationMinutes` và ước tính chi phí tiết kiệm được) | 03/11/2026 | 04/11/2026 | <https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/> |
+| 4 | - Rà soát và thu hẹp quyền hạn của **IAM Role** gắn cho Lambda: chỉ cấp phép `ec2:DescribeInstances`, `ec2:StopInstances` (kèm điều kiện Tag), `dynamodb:PutItem`/`UpdateItem`/`GetItem` trên đúng ARN bảng `CostGuardSessions` và `ssm:GetParametersByPath` | 04/11/2026 | 04/11/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html> |
+| 5 | - **Thực hành:** Khởi tạo 3 EC2 instance thử nghiệm (`t2.micro` / `t3.micro`) với các bộ Tag khác nhau (`AutoStop=true`, `AutoStop=false`, và không gắn Tag) để kiểm tra hành vi của Lambda | 05/11/2026 | 05/11/2026 | AWS Management Console |
+| 6 | - Đánh giá kết quả chạy thực tế trên CloudWatch Logs, kiểm tra trạng thái các EC2 instance chuyển sang `stopped` và đối chiếu dữ liệu lưu trong DynamoDB | 06/11/2026 | 06/11/2026 | Nhật ký kiểm thử nhóm |
 
 ### Kết quả đạt được tuần 8:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hoàn thiện luồng tự động hóa cốt lõi của **CostGuard**: hệ thống tự động phát hiện và dừng chính xác các EC2 instance vượt ngưỡng thời gian nhàn rỗi mà không cần can thiệp thủ công.
+* Đảm bảo tính toàn vẹn dữ liệu lịch sử trên **Amazon DynamoDB** (`CostGuardSessions`), ghi vết đầy đủ thời điểm dừng máy và thông số phiên làm việc của từng instance.
+* Áp dụng thành công nguyên tắc bảo mật **Least Privilege** cho IAM Execution Role, ngăn chặn rủi ro hàm Lambda tác động nhầm vào các tài nguyên ngoài phạm vi quản lý.

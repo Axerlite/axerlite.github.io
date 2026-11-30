@@ -16,10 +16,10 @@ pre: " <b> 1.1. </b> "
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
 | Mon | - Attended the orientation session and connected with FCAJ members <br> - Reviewed program guidelines, training roadmap, and internship reporting standards | 09/14/2026 | 09/14/2026 | FCAJ Internal Docs |
-| Tue | - Studied AWS Global Infrastructure (Regions, Availability Zones, Edge Locations) <br> - Explored core service categories: Compute, Storage, Networking, and Database | 09/15/2026 | 09/15/2026 | <https://cloudjourney.awsstudygroup.com/> |
-| Wed | - Set up an AWS Free Tier account and enabled MFA on the Root account <br> - Learned AWS IAM concepts (Users, Groups, Roles, and Least-Privilege Policies) | 09/16/2026 | 09/16/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| Tue | - Studied AWS Global Infrastructure (Regions, Availability Zones, Edge Locations) <br> - Explored core service categories: Compute, Storage, Networking, and Database | 09/15/2026 | 09/15/2026 | <https://cloudjourney.awsfcaj.com/> |
+| Wed | - Set up an AWS Free Tier account and enabled MFA on the Root account <br> - Learned AWS IAM concepts (Users, Groups, Roles, and Least-Privilege Policies) | 09/16/2026 | 09/16/2026 | <https://cloudjourney.awsfcaj.com/> |
 | Thu | - Installed and configured AWS CLI v2 on the local workstation <br> - **Practice:** Created an IAM User, configured Access/Secret Keys, and verified CLI authentication | 09/17/2026 | 09/17/2026 | <https://docs.aws.amazon.com/cli/> |
-| Fri | - Studied Amazon EC2 fundamentals (Instance types, AMIs, Key Pairs, Security Groups) <br> - **Practice:** Launched the first EC2 instance and established a remote SSH connection | 09/18/2026 | 09/18/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| Fri | - Studied Amazon EC2 fundamentals (Instance types, AMIs, Key Pairs, Security Groups) <br> - **Practice:** Launched the first EC2 instance and established a remote SSH connection | 09/18/2026 | 09/18/2026 | <https://cloudjourney.awsfcaj.com/> |
 
 ### Week 1 Achievements:
 

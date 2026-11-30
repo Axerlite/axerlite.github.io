@@ -1,59 +1,27 @@
 ---
 title: "Worklog Tuần 7"
-date: 2024-01-01
-weight: 1
+date: 2026-11-30
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 7:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Lập trình hàm **AWS Lambda** cốt lõi của **CostGuard** bằng Python (`boto3`) để quét danh sách EC2 instance đang chạy và kiểm tra ngưỡng thời gian hoạt động.
+* Thiết lập cơ chế đọc tham số động từ **SSM Parameter Store** và lọc bỏ các instance nằm trong danh sách ngoại lệ (Whitelist Tags).
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc đã triển khai trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Thiết kế cấu trúc mã nguồn module cho hàm Lambda (`handler.py`, `ssm_config.py`, `ec2_scanner.py`) <br> - Nghiên cứu các API của `boto3` cho EC2 (`describe_instances`) và SSM (`get_parameters_by_path`) | 26/10/2026 | 26/10/2026 | <https://boto3.amazonaws.com/v1/documentation/api/latest/index.html> |
+| 3 | - **Lập trình:** Viết module đọc toàn bộ tham số cấu hình từ **SSM Parameter Store** theo đường dẫn `/costguard/` và lưu cache trong bộ nhớ hàm Lambda để tối ưu số lần gọi API | 27/10/2026 | 27/10/2026 | Tài liệu kỹ thuật nhóm |
+| 4 | - **Lập trình:** Viết hàm quét toàn bộ các EC2 instance ở trạng thái `running`, trích xuất `InstanceId`, `LaunchTime`, `InstanceType` và danh sách `Tags` <br> - Xây dựng bộ lọc loại trừ các instance có gắn nhãn miễn trừ (ví dụ: `AutoStop=false` hoặc `Environment=production`) | 28/10/2026 | 29/10/2026 | Tài liệu kỹ thuật nhóm |
+| 5 | - Tích hợp hàm Lambda với bảng **DynamoDB** (`CostGuardSessions`) để đối chiếu thời gian bắt đầu phiên và tính toán tổng thời gian hoạt động thực tế của từng instance | 29/10/2026 | 29/10/2026 | <https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/> |
+| 6 | - Đóng gói mã nguồn, deploy lên AWS Lambda và chạy kiểm thử ở chế độ `dry-run` (chỉ ghi log phát hiện ra CloudWatch Logs mà chưa thực thi lệnh tắt máy) | 30/10/2026 | 30/10/2026 | AWS CloudWatch Logs |
 
 ### Kết quả đạt được tuần 7:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hoàn thiện phần khung xử lý cốt lõi của hàm **AWS Lambda** bằng Python `boto3`, có khả năng tự động đồng bộ tham số cấu hình từ **SSM Parameter Store** mà không cần hardcode trong mã nguồn.
+* Xây dựng thành công bộ lọc thông minh theo **Resource Tags**, đảm bảo các máy chủ quan trọng (`AutoStop=false`) không bị ảnh hưởng

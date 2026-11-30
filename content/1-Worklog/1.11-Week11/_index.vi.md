@@ -1,59 +1,28 @@
 ---
 title: "Worklog Tuần 11"
-date: 2024-01-01
-weight: 2
+date: 2026-11-30
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 11:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Biên soạn bộ tài liệu hướng dẫn thực hành (**Hands-on Workshop**) chi tiết từng bước để bất kỳ người dùng nào cũng có thể tự triển khai lại hệ thống **CostGuard**.
+* Chụp ảnh màn hình minh họa đầy đủ các bước cấu hình và kiểm thử quy trình dọn dẹp tài nguyên (**Clean up resources**) để đảm bảo không phát sinh chi phí tồn đọng.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc đã triển khai trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Lên cấu trúc tổng thể cho bài **Workshop** trên trang báo cáo Hugo (Tổng quan, Chuẩn bị môi trường, Triển khai từng dịch vụ, Kiểm thử kết quả và Dọn dẹp tài nguyên) | 23/11/2026 | 23/11/2026 | Mẫu Workshop FCAJ |
+| 3 | - **Biên soạn tài liệu:** Viết hướng dẫn chi tiết phần chuẩn bị hạ tầng (khởi tạo bảng DynamoDB, cấu hình SSM Parameter Store, bật CloudTrail và tạo SNS Topic) kèm ảnh chụp màn hình AWS Console | 24/11/2026 | 24/11/2026 | Tài liệu kỹ thuật nhóm |
+| 4 | - **Biên soạn tài liệu:** Viết hướng dẫn tạo IAM Execution Role, deploy hàm AWS Lambda (kèm mã nguồn Python `boto3` đã chú thích rõ ràng) và thiết lập các quy tắc Amazon EventBridge | 25/11/2026 | 26/11/2026 | Tài liệu kỹ thuật nhóm |
+| 5 | - Thực hiện diễn tập (Dry-run Workshop) trên một tài khoản AWS trắng hoàn toàn theo đúng từng bước đã viết để rà soát lỗi chính tả, thiếu bước hoặc sai lệch giao diện Console | 26/11/2026 | 26/11/2026 | AWS Management Console |
+| 6 | - Viết phần hướng dẫn **Dọn dẹp tài nguyên (Clean up)** theo đúng thứ tự phụ thuộc (xóa EventBridge Rules, Lambda, SNS, DynamoDB, SSM Parameters, CloudTrail và IAM Role) và dịch toàn bộ nội dung Workshop sang song ngữ Anh – Việt | 27/11/2026 | 27/11/2026 | Tài liệu kỹ thuật nhóm |
 
 ### Kết quả đạt được tuần 11:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hoàn thiện bộ tài liệu hướng dẫn thực hành (**Hands-on Workshop**) song ngữ Anh – Việt trực quan, rõ ràng với đầy đủ hình ảnh minh họa từng thao tác trên AWS Management Console.
+* Đã kiểm chứng tính chính xác của toàn bộ tài liệu thông qua việc triển khai lại từ đầu trên một môi trường AWS sạch, đảm bảo tỷ lệ thành công 100% khi làm theo hướng dẫn.
+* Xây dựng xong quy trình **Clean up resources** chuẩn xác, giúp người thực hành xóa bỏ hoàn toàn các dịch vụ đã tạo sau khi hoàn tất bài lab mà không để lại chi phí phát sinh ngoài ý muốn.

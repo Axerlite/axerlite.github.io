@@ -1,59 +1,22 @@
 ---
 title: "Worklog Tuần 10"
-date: 2024-01-01
-weight: 2
+date: 2026-11-30
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 10:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Thực hiện kiểm thử toàn diện (End-to-End Testing) cho toàn bộ hệ thống **CostGuard** trên môi trường AWS thực tế.
+* Xử lý các trường hợp ngoại lệ (Edge Cases), tối ưu thời gian phản hồi của hàm Lambda và thiết lập giám sát vận hành qua **Amazon CloudWatch**.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc đã triển khai trong tuần:
 
-
-### Kết quả đạt được tuần 10:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Xây dựng bộ kịch bản kiểm thử (Test Cases) bao phủ các tình huống thực tế: bật/tắt nhiều EC2 cùng lúc, đổi Tag giữa chừng, tắt/bật lại máy trong cùng một ngày | 16/11/2026 | 16/11/2026 | Tài liệu kiểm thử nhóm |
+| 3 | - **Kiểm thử & Sửa lỗi:** Xử lý các trường hợp ngoại lệ (Edge Cases) như EC2 thuộc Auto Scaling Group (tránh tắt nhầm gây khởi tạo lại liên tục), hoặc instance thiếu dữ liệu trong DynamoDB khi vừa bật | 17/11/2026 | 18/11/2026 | <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/> |
+| 4 | - Tinh chỉnh cấu hình bộ nhớ (Memory), thời gian chờ (Timeout) cho hàm Lambda và thiết lập **CloudWatch Alarms** cảnh báo nếu hàm thực thi gặp lỗi (`Errors > 0`) | 18/11/2026 | 18/11/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/monitoring-functions.html> |
+| 5 | - Vận hành thử nghiệm hệ thống liên tục trong 48 giờ với các EC2 mẫu, theo dõi nhật ký **CloudTrail**, bảng **DynamoDB** và email cảnh báo từ **SNS** | 19/11/2026 | 20/11/2026 | AWS Management Console |
+| 6 | - Tổng hợp số liệu đo lường (thời gian chạy trung bình của Lambda, độ chính xác phát hiện, chi phí phát sinh thực tế trên AWS Cost Explorer) để đưa vào báo cáo | 20/11/2026 | 20/11/2026 | AWS Cost Explorer |

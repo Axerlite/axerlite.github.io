@@ -1,59 +1,32 @@
 ---
 title: "Worklog Tuần 3"
-date: 2024-01-01
-weight: 1
+date: 2026-11-30
+weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 3:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Tìm hiểu mô hình điện toán Serverless trên AWS với trọng tâm là **AWS Lambda** và **Amazon EventBridge**.
+* Phân tích bài toán lãng phí chi phí hạ tầng đám mây thực tế và chốt phạm vi dự án **CostGuard** cùng nhóm thực tập.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc đã triển khai trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Tìm hiểu tư duy thiết kế Serverless và mô hình Event-driven Architecture trên AWS <br> - Nghiên cứu cơ chế hoạt động của AWS Lambda (Runtime, Execution Role, Cold Start, Timeout, Memory) | 28/09/2026 | 28/09/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 3 | - **Thực hành:** Tạo hàm AWS Lambda đầu tiên với Python runtime <br> - Gắn IAM Execution Role và kiểm tra nhật ký thực thi trên Amazon CloudWatch Logs | 29/09/2026 | 29/09/2026 | <https://docs.aws.amazon.com/lambda/> |
+| 4 | - Tìm hiểu Amazon EventBridge (Schedule Rules, Event Patterns, Cron/Rate expressions) <br> - **Thực hành:** Thiết lập lịch chạy tự động (Scheduled Event) để kích hoạt hàm Lambda theo chu kỳ | 30/09/2026 | 30/09/2026 | <https://docs.aws.amazon.com/eventbridge/> |
+| 5 | - Họp nhóm phân tích bài toán thực tế: lập trình viên/sinh viên thường quên tắt các EC2 instance sau giờ làm việc hoặc thực hành <br> - So sánh các giải pháp hiện có (AWS Instance Scheduler vs. giải pháp tự xây dựng gọn nhẹ) | 01/10/2026 | 01/10/2026 | Thảo luận nhóm FCAJ |
+| 6 | - Chốt tên đề tài **CostGuard** (Hệ thống giám sát chi phí AWS serverless và tự động tắt EC2) <br> - Xác định danh sách dịch vụ cốt lõi và phân chia nhiệm vụ nghiên cứu cho từng thành viên | 02/10/2026 | 02/10/2026 | Thảo luận nhóm FCAJ |
 
 ### Kết quả đạt được tuần 3:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Nắm vững nguyên lý hoạt động của kiến trúc Serverless và cách kết hợp **Amazon EventBridge** với **AWS Lambda** để tự động hóa các tác vụ vận hành định kỳ mà không cần duy trì máy chủ chạy 24/7.
+* Thực hành thành công việc khởi tạo hàm Lambda bằng Python, cấu hình quyền truy cập qua IAM Role và theo dõi log debug trên CloudWatch Logs.
+* Hoàn tất bước phân tích yêu cầu nghiệp vụ và chốt đề tài **CostGuard** với các mục tiêu chính:
+  * Tự động phát hiện các EC2 instance đang chạy nhưng không hoạt động hoặc vượt ngưỡng thời gian quy định.
+  * Cho phép cấu hình linh hoạt ngưỡng thời gian và danh sách ngoại lệ thông qua **SSM Parameter Store** và **Tag**.
+  * Lưu vết lịch sử phiên hoạt động vào **DynamoDB** và gửi cảnh báo qua email bằng **Amazon SNS**.
+* Thống nhất kế hoạch làm việc tuần tiếp theo để hoàn thiện sơ đồ kiến trúc và tài liệu Đề xuất dự án (Proposal).

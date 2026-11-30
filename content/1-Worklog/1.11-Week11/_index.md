@@ -1,57 +1,28 @@
 ---
 title: "Week 11 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-11-30
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 11 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Author a step-by-step **Hands-on Workshop** guide enabling any user to reproduce and deploy **CostGuard** from scratch.
+* Capture annotated AWS Console screenshots for every configuration step and validate the **Clean up resources** procedure to prevent lingering charges.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks carried out this week:
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Mon | - Outlined the end-to-end **Workshop** structure on the Hugo site (Overview, Prerequisites, Service Deployment, Verification, and Resource Cleanup) | 11/23/2026 | 11/23/2026 | FCAJ Workshop Template |
+| Tue | - **Documentation:** Wrote detailed setup instructions for foundational resources (DynamoDB table, SSM Parameter Store, CloudTrail, and SNS Topic) with annotated Console screenshots | 11/24/2026 | 11/24/2026 | Team Engineering Docs |
+| Wed | - **Documentation:** Documented IAM Execution Role creation, AWS Lambda deployment (with well-commented Python `boto3` code), and Amazon EventBridge rule configuration | 11/25/2026 | 11/26/2026 | Team Engineering Docs |
+| Thu | - Conducted a full walkthrough on a clean AWS account strictly following the written guide to catch missing steps, typos, or UI discrepancies | 11/26/2026 | 11/26/2026 | AWS Management Console |
+| Fri | - Authored the **Resource Cleanup** section in dependency order (EventBridge Rules, Lambda, SNS, DynamoDB, SSM Parameters, CloudTrail, and IAM Role) and translated the full Workshop into bilingual English/Vietnamese | 11/27/2026 | 11/27/2026 | Team Engineering Docs |
 
 ### Week 11 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Delivered a complete, bilingual (English/Vietnamese) **Hands-on Workshop** guide supported by clear, step-by-step AWS Management Console screenshots.
+* Validated reproducibility from scratch on a clean AWS account, ensuring a 100% success rate for readers following the instructions.
+* Established a safe **Resource Cleanup** checklist so learners can tear down all provisioned services cleanly with zero residual billing.

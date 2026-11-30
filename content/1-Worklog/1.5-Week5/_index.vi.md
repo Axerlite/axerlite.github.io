@@ -1,59 +1,28 @@
 ---
 title: "Worklog Tuần 5"
-date: 2024-01-01
-weight: 1
+date: 2026-11-30
+weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 5:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Khởi tạo và cấu hình lớp lưu trữ dữ liệu NoSQL bằng **Amazon DynamoDB** để quản lý trạng thái phiên hoạt động của các EC2 instance.
+* Thiết lập quản lý cấu hình tập trung bằng **AWS Systems Manager (SSM) Parameter Store** để tách biệt tham số vận hành khỏi mã nguồn.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc đã triển khai trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Nghiên cứu mô hình dữ liệu NoSQL của **Amazon DynamoDB** (Partition Key, Sort Key, Capacity Modes: On-Demand vs. Provisioned, TTL) | 12/10/2026 | 12/10/2026 | <https://docs.aws.amazon.com/dynamodb/> |
+| 3 | - **Thực hành:** Khởi tạo bảng DynamoDB `CostGuardSessions` với chế độ On-Demand <br> - Cấu hình Partition Key (`InstanceId`) và bật tính năng Time to Live (TTL) để tự động dọn dẹp các bản ghi phiên cũ | 13/10/2026 | 13/10/2026 | AWS Management Console |
+| 4 | - Tìm hiểu dịch vụ **AWS Systems Manager (SSM) Parameter Store** (Standard vs. Advanced tier, kiểu dữ liệu String, StringList, SecureString) | 14/10/2026 | 14/10/2026 | <https://docs.aws.amazon.com/systems-manager/> |
+| 5 | - **Thực hành:** Tạo hệ thống phân cấp tham số cấu hình cho CostGuard trên SSM Parameter Store (ví dụ: `/costguard/idle-threshold-minutes`, `/costguard/excluded-tags`, `/costguard/dry-run-mode`) | 15/10/2026 | 15/10/2026 | AWS Management Console |
+| 6 | - Viết script kiểm thử nhỏ bằng Python (`boto3`) tại môi trường local để đọc/ghi dữ liệu vào bảng `CostGuardSessions` và truy xuất tham số từ SSM Parameter Store | 16/10/2026 | 16/10/2026 | <https://boto3.amazonaws.com/v1/documentation/api/latest/index.html> |
 
 ### Kết quả đạt được tuần 5:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hoàn tất việc khởi tạo và tối ưu bảng **Amazon DynamoDB** (`CostGuardSessions`), đảm bảo khả năng truy xuất trạng thái từng EC2 instance với độ trễ thấp và tự động xóa dữ liệu hết hạn nhờ TTL.
+* Xây dựng xong bộ tham số cấu hình động trên **SSM Parameter Store**, giúp người quản trị dễ dàng thay đổi ngưỡng thời gian chờ hoặc chế độ chạy thử (`dry-run`) mà không cần sửa code hay deploy lại hàm Lambda.
+* Kiểm thử thành công việc kết nối và thao tác CRUD giữa Python `boto3` với DynamoDB và SSM Parameter Store thông qua IAM User có quyền hạn tối thiểu.

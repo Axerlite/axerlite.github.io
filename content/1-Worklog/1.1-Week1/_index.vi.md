@@ -16,10 +16,10 @@ pre: " <b> 1.1. </b> "
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
 | 2 | - Tham gia buổi định hướng, làm quen với các thành viên FCAJ <br> - Tìm hiểu nội quy, lộ trình đào tạo và quy chuẩn báo cáo thực tập | 14/09/2026 | 14/09/2026 | Tài liệu nội bộ FCAJ |
-| 3 | - Tìm hiểu tổng quan hạ tầng toàn cầu của AWS (Region, Availability Zone, Edge Location) <br> - Phân loại các nhóm dịch vụ cốt lõi: Compute, Storage, Networking, Database | 15/09/2026 | 15/09/2026 | <https://cloudjourney.awsstudygroup.com/> |
-| 4 | - Khởi tạo tài khoản AWS Free Tier và thiết lập bảo mật MFA cho tài khoản Root <br> - Tìm hiểu dịch vụ AWS IAM (User, Group, Role, Policy theo nguyên tắc đặc quyền tối thiểu) | 16/09/2026 | 16/09/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| 3 | - Tìm hiểu tổng quan hạ tầng toàn cầu của AWS (Region, Availability Zone, Edge Location) <br> - Phân loại các nhóm dịch vụ cốt lõi: Compute, Storage, Networking, Database | 15/09/2026 | 15/09/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 4 | - Khởi tạo tài khoản AWS Free Tier và thiết lập bảo mật MFA cho tài khoản Root <br> - Tìm hiểu dịch vụ AWS IAM (User, Group, Role, Policy theo nguyên tắc đặc quyền tối thiểu) | 16/09/2026 | 16/09/2026 | <https://cloudjourney.awsfcaj.com/> |
 | 5 | - Cài đặt và cấu hình AWS CLI v2 trên môi trường làm việc cá nhân <br> - **Thực hành:** Tạo IAM User, cấu hình Access Key, Secret Key và kiểm tra kết nối qua terminal | 17/09/2026 | 17/09/2026 | <https://docs.aws.amazon.com/cli/> |
-| 6 | - Tìm hiểu kiến thức cơ bản về Amazon EC2 (Instance types, AMI, Key Pair, Security Group) <br> - **Thực hành:** Khởi chạy EC2 instance đầu tiên và kết nối từ xa qua SSH | 18/09/2026 | 18/09/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| 6 | - Tìm hiểu kiến thức cơ bản về Amazon EC2 (Instance types, AMI, Key Pair, Security Group) <br> - **Thực hành:** Khởi chạy EC2 instance đầu tiên và kết nối từ xa qua SSH | 18/09/2026 | 18/09/2026 | <https://cloudjourney.awsfcaj.com/> |
 
 ### Kết quả đạt được tuần 1:
 

@@ -1,57 +1,28 @@
 ---
 title: "Week 8 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-30
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 8 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Implement automated shutdown logic (`ec2:StopInstances`) for idle EC2 instances exceeding configured runtime thresholds.
+* Persist action logs and updated session states into **Amazon DynamoDB** (`CostGuardSessions`), and tighten the **IAM Execution Role** under least-privilege principles.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks carried out this week:
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Mon | - **Development:** Added `ec2_client.stop_instances()` execution logic for threshold-breaching instances when `dry-run` mode is disabled <br> - Implemented `ClientError` exception handling for instances in transitional states (`pending`, `stopping`) | 11/02/2026 | 11/02/2026 | <https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/ec2.html> |
+| Tue | - **Development:** Built state-persistence routines to update **DynamoDB** `CostGuardSessions` with `LastAction`, `StoppedAt`, `IdleDurationMinutes`, and estimated cost savings | 11/03/2026 | 11/04/2026 | <https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/> |
+| Wed | - Audited and scoped down the Lambda **IAM Execution Role**: restricted permissions strictly to `ec2:DescribeInstances`, tag-conditioned `ec2:StopInstances`, `dynamodb:PutItem`/`UpdateItem`/`GetItem` on the `CostGuardSessions` ARN, and `ssm:GetParametersByPath` | 11/04/2026 | 11/04/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html> |
+| Thu | - **Practice:** Launched 3 staging EC2 instances (`t2.micro` / `t3.micro`) with distinct tag configurations (`AutoStop=true`, `AutoStop=false`, and untagged) to validate Lambda enforcement behavior | 11/05/2026 | 11/05/2026 | AWS Management Console |
+| Fri | - Verified live execution traces in CloudWatch Logs, confirmed target instances transitioned to `stopped`, and cross-checked persisted records in DynamoDB | 11/06/2026 | 11/06/2026 | Team Test Logs |
 
 ### Week 8 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Completed the core automation engine of **CostGuard**, accurately detecting and stopping idle EC2 instances without manual intervention.
+* Guaranteed reliable audit trails in **Amazon DynamoDB** (`CostGuardSessions`), recording exact shutdown timestamps and session telemetry per instance.
+* Enforced **Least-Privilege IAM** boundaries on the Lambda Execution Role, preventing unintended modifications to out-of-scope AWS resources.
