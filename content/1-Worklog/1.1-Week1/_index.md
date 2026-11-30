@@ -1,57 +1,30 @@
 ---
 title: "Week 1 Worklog"
-date: 2024-01-01
+date: 2026-11-30
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 1 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Connect and get acquainted with mentors and fellow interns in the First Cloud AI Journey (FCAJ) program.
+* Master AWS cloud fundamentals, Identity and Access Management (IAM), and core operations using both the AWS Management Console and AWS CLI.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks carried out this week:
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Mon | - Attended the orientation session and connected with FCAJ members <br> - Reviewed program guidelines, training roadmap, and internship reporting standards | 09/14/2026 | 09/14/2026 | FCAJ Internal Docs |
+| Tue | - Studied AWS Global Infrastructure (Regions, Availability Zones, Edge Locations) <br> - Explored core service categories: Compute, Storage, Networking, and Database | 09/15/2026 | 09/15/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| Wed | - Set up an AWS Free Tier account and enabled MFA on the Root account <br> - Learned AWS IAM concepts (Users, Groups, Roles, and Least-Privilege Policies) | 09/16/2026 | 09/16/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| Thu | - Installed and configured AWS CLI v2 on the local workstation <br> - **Practice:** Created an IAM User, configured Access/Secret Keys, and verified CLI authentication | 09/17/2026 | 09/17/2026 | <https://docs.aws.amazon.com/cli/> |
+| Fri | - Studied Amazon EC2 fundamentals (Instance types, AMIs, Key Pairs, Security Groups) <br> - **Practice:** Launched the first EC2 instance and established a remote SSH connection | 09/18/2026 | 09/18/2026 | <https://cloudjourney.awsstudygroup.com/> |
 
 ### Week 1 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Gained a solid understanding of AWS Global Infrastructure and core cloud service groups (Compute, Storage, Networking, Security).
+* Successfully created an AWS account, secured the Root user with MFA, and configured AWS Budgets alerts to prevent unexpected billing charges.
+* Understood AWS IAM permission models and provisioned dedicated IAM Users for daily development tasks instead of using Root credentials.
+* Installed and configured AWS CLI locally, executing fundamental commands (`aws sts get-caller-identity`, `aws ec2 describe-instances`, `aws s3 ls`) to manage cloud resources alongside the web Console.
+* Successfully provisioned and connected via SSH to an Amazon EC2 virtual machine.
